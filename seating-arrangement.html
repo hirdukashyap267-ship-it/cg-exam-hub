@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Seating Arrangement Test | CG Exam Hub</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,"Noto Sans Devanagari",sans-serif;
+ background:linear-gradient(135deg,#eef5ff,#fff7ef);
+ color:#172033;
+}
+
+.header{
+ background:linear-gradient(135deg,#1456b8,#673ab7);
+ color:white;
+ text-align:center;
+ padding:18px 10px;
+}
+
+.header h1{
+ margin:0;
+ font-size:23px;
+}
+
+.header p{
+ margin:6px 0 0;
+ font-size:14px;
+}
+
+.container{
+ max-width:850px;
+ margin:auto;
+ padding:14px;
+}
+
+.progress{
+ background:white;
+ padding:12px;
+ border-radius:14px;
+ box-shadow:0 3px 12px #0002;
+ margin-bottom:14px;
+ font-weight:bold;
+ color:#174ea6;
+}
+
+.question{
+ background:white;
+ padding:17px;
+ border-radius:18px;
+ box-shadow:0 4px 18px #0002;
+}
+
+.qno{
+ font-size:19px;
+ color:#1769e0;
+ font-weight:bold;
+}
+
+.level{
+ display:inline-block;
+ margin:9px 0;
+ padding:5px 10px;
+ border-radius:20px;
+ background:#fff0c7;
+ color:#8a5b00;
+ font-size:12px;
+ font-weight:bold;
+}
+
+.questionText{
+ background:#f3f7ff;
+ border-left:5px solid #2878ee;
+ padding:14px;
+ border-radius:12px;
+ line-height:1.85;
+ margin-bottom:14px;
+}
+
+.diagram{
+ margin:14px 0;
+ padding:15px;
+ background:#f8fbff;
+ border:2px dashed #8bb5ef;
+ border-radius:14px;
+ overflow-x:auto;
+ text-align:center;
+}
+
+.row{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:7px;
+ min-width:520px;
+}
+
+.seat{
+ min-width:48px;
+ padding:9px 5px;
+ background:white;
+ border:2px solid #3978d5;
+ border-radius:9px;
+ font-weight:bold;
+}
+
+.arrow{
+ font-size:20px;
+ color:#555;
+}
+
+.circle{
+ width:230px;
+ height:230px;
+ border:4px solid #3978d5;
+ border-radius:50%;
+ margin:10px auto;
+ position:relative;
+}
+
+.person{
+ position:absolute;
+ width:43px;
+ height:43px;
+ border:2px solid #3978d5;
+ background:white;
+ border-radius:50%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-weight:bold;
+}
+
+.p1{top:-22px;left:92px}
+.p2{top:18px;right:5px}
+.p3{top:92px;right:-22px}
+.p4{bottom:18px;right:5px}
+.p5{bottom:-22px;left:92px}
+.p6{bottom:18px;left:5px}
+.p7{top:92px;left:-22px}
+.p8{top:18px;left:5px}
+
+.twoRow{
+ display:flex;
+ flex-direction:column;
+ gap:15px;
+ min-width:520px;
+}
+
+.options{
+ margin-top:8px;
+}
+
+.option{
+ background:white;
+ border:2px solid #dce3ee;
+ border-radius:13px;
+ padding:13px;
+ margin:10px 0;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.option:hover{
+ border-color:#5791ef;
+ transform:translateY(-1px);
+}
+
+.option.correct{
+ background:#d9f8df;
+ border-color:#16a34a;
+ color:#08752d;
+ font-weight:bold;
+}
+
+.option.wrong{
+ background:#ffe0e0;
+ border-color:#dc2626;
+ color:#a40000;
+ font-weight:bold;
+}
+
+.feedback{
+ display:none;
+ margin-top:15px;
+ padding:13px;
+ border-radius:12px;
+ font-weight:bold;
+}
+
+.next{
+ width:100%;
+ margin-top:15px;
+ border:0;
+ background:linear-gradient(135deg,#1769e0,#673ab7);
+ color:white;
+ padding:14px;
+ border-radius:13px;
+ font-size:17px;
+ font-weight:bold;
+}
+
+.result{
+ display:none;
+ background:white;
+ border-radius:18px;
+ padding:25px;
+ text-align:center;
+ box-shadow:0 4px 18px #0002;
+}
+
+.result h2{
+ color:#1769e0;
+}
+
+.restart{
+ border:0;
+ background:#1769e0;
+ color:white;
+ padding:13px 25px;
+ border-radius:12px;
+ font-size:16px;
+ font-weight:bold;
+}
+
+.home{
+ display:block;
+ text-align:center;
+ margin:15px;
+ color:#1769e0;
+ font-weight:bold;
+ text-decoration:none;
+}
+
+@media(max-width:600px){
+ .header h1{font-size:21px}
+ .question{padding:14px}
+ .option{font-size:14px}
+ .row,.twoRow{min-width:500px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>🪑 Seating Arrangement Test</h1>
+<p>CG Exam Hub • Reasoning • 200 प्रश्न</p>
+</div>
+
+<div class="container">
+
+<div id="progress" class="progress"></div>
+
+<div id="quizBox" class="question"></div>
+
+<div id="result" class="result"></div>
+
+<a href="index.html" class="home">🏠 CG Exam Hub Home</a>
+
+</div>
+
+<script>
+
+/* =========================================================
+   SEATING ARRANGEMENT
+   EXACTLY 200 QUESTIONS
+   ========================================================= */
+
+const questions=[];
+
+
+/* ---------- helpers ---------- */
+
+function numOptions(correct,seed=0){
+
+ let c=Number(correct);
+
+ let patterns=[
+  [c,c+2,c-1,c+4],
+  [c-2,c,c+3,c+1],
+  [c+3,c-1,c,c+2],
+  [c+1,c+4,c-2,c]
+ ];
+
+ let a=patterns[seed%patterns.length]
+   .filter((v,i,self)=>self.indexOf(v)===i && v>0);
+
+ while(a.length<4){
+  let x=c+a.length+5;
+  if(!a.includes(x))a.push(x);
+ }
+
+ let shift=(seed*3)%4;
+ let out=[];
+
+ for(let i=0;i<4;i++){
+  out.push(String(a[(i+shift)%4]));
+ }
+
+ return out;
+}
+
+function letterOptions(correct,seed=0){
+
+ let pool=["A","B","C","D","E","F","G","H"];
+
+ let others=pool.filter(x=>x!==correct);
+
+ let shift=seed%others.length;
+
+ let arr=[
+  correct,
+  others[(shift)%others.length],
+  others[(shift+3)%others.length],
+  others[(shift+6)%others.length]
+ ];
+
+ let s=(seed*2)%4;
+ return [
+  arr[s%4],
+  arr[(s+1)%4],
+  arr[(s+2)%4],
+  arr[(s+3)%4]
+ ];
+}
+
+function add(q,correct,options,level,diagram=""){
+
+ questions.push({
+  q:q,
+  o:options.map(String),
+  a:options.map(String).indexOf(String(correct)),
+  level:level,
+  diagram:diagram
+ });
+}
+
+
+/* =========================================================
+   1–40 : LINEAR SEATING
+   ========================================================= */
+
+for(let i=1;i<=40;i++){
+
+ let n=6+(i%5);
+ let pos=2+(i%5);
+ let person=String.fromCharCode(65+(i%8));
+
+ let q;
+ let correct;
+ let diagram="";
+
+ if(i%4===1){
+
+  correct=pos;
+
+  q=`${person} एक सीधी पंक्ति में बाएँ से ${pos}वें स्थान पर बैठा है। ${person} का बाएँ से स्थान क्या है?`;
+
+  diagram=`
+  <div class="row">
+  ${Array.from({length:n},(_,j)=>
+   `<div class="seat">${j+1}</div>`).join("")}
+  </div>`;
+  
+ }else if(i%4===2){
+
+  correct=n-pos+1;
+
+  q=`एक पंक्ति में कुल ${n} व्यक्ति हैं। ${person} बाएँ से ${pos}वें स्थान पर है। वह दाएँ से किस स्थान पर होगा?`;
+
+  diagram=`
+  <div class="row">
+  <div class="seat">बायाँ</div>
+  <div class="arrow">→</div>
+  <div class="seat">${person}</div>
+  <div class="arrow">→</div>
+  <div class="seat">दायाँ</div>
+  </div>`;
+
+ }else if(i%4===3){
+
+  let p2=pos+3;
+  if(p2>n)p2=n;
+
+  correct=p2-pos-1;
+
+  q=`${person} बाएँ से ${pos}वें और B बाएँ से ${p2}वें स्थान पर है। ${person} और B के बीच कितने व्यक्ति हैं?`;
+
+  diagram=`
+  <div class="row">
+  <div class="seat">${person}</div>
+  <div class="arrow">?</div>
+  <div class="seat">B</div>
+  </div>`;
+
+ }else{
+
+  let move=2+(i%3);
+  correct=pos+move;
+
+  q=`A बाएँ से ${pos}वें स्थान पर है। वह ${move} स्थान दाईं ओर जाता है। उसका नया स्थान क्या होगा?`;
+
+ }
+
+ add(
+  q,
+  correct,
+  numOptions(correct,i),
+  "आसान",
+  diagram
+ );
+}
+
+
+/* =========================================================
+   41–80 : LINEAR + FACING NORTH/SOUTH
+   ========================================================= */
+
+for(let i=41;i<=80;i++){
+
+ let base=i-40;
+ let pos=3+(base%7);
+ let move=2+(base%5);
+ let correct;
+ let q;
+ let diagram="";
+
+ if(i%4===1){
+
+  correct=pos+move;
+
+  q=`A बाएँ से ${pos}वें स्थान पर बैठा है। वह ${move} स्थान दाईं ओर जाता है। नया स्थान क्या होगा?`;
+
+  diagram=`
+  <div class="row">
+   <div class="seat">A</div>
+   <div class="arrow">→ ${move} स्थान</div>
+   <div class="seat">?</div>
+  </div>`;
+
+ }else if(i%4===2){
+
+  let total=20+(base%10);
+  correct=total-pos+1;
+
+  q=`कुल ${total} व्यक्ति एक पंक्ति में बैठे हैं। P बाएँ से ${pos}वें स्थान पर है। P दाएँ से किस स्थान पर है?`;
+
+ }else if(i%4===3){
+
+  let p2=pos+move;
+  correct=p2-pos-1;
+
+  q=`M बाएँ से ${pos}वें और N बाएँ से ${p2}वें स्थान पर हैं। M और N के बीच कितने व्यक्ति बैठे हैं?`;
+
+  diagram=`
+  <div class="row">
+   <div class="seat">M</div>
+   <div class="arrow">${correct} व्यक्ति</div>
+   <div class="seat">N</div>
+  </div>`;
+
+ }else{
+
+  correct=move;
+
+  q=`एक पंक्ति में R के आगे ${move} व्यक्ति बैठे हैं। R बाएँ से किस स्थान पर होगा?`;
+
+ }
+
+ add(
+  q,
+  correct,
+  numOptions(correct,i),
+  "आसान-मध्यम",
+  diagram
+ );
+}
+
+
+/* =========================================================
+   81–120 : TWO ROW SEATING
+   ========================================================= */
+
+for(let i=81;i<=120;i++){
+
+ let base=i-80;
+ let pos=1+(base%6);
+ let correct;
+ let q;
+ let diagram="";
+
+ if(i%4===1){
+
+  correct=pos;
+
+  q=`एक कक्षा में दो पंक्तियाँ हैं। पहली पंक्ति में A बाएँ से ${pos}वें स्थान पर बैठा है। A का स्थान क्या है?`;
+
+  diagram=`
+  <div class="twoRow">
+   <div class="row">
+    <div class="seat">A</div>
+    <div class="seat">B</div>
+    <div class="seat">C</div>
+    <div class="seat">D</div>
+    <div class="seat">E</div>
+    <div class="seat">F</div>
+   </div>
+   <div class="row">
+    <div class="seat">P</div>
+    <div class="seat">Q</div>
+    <div class="seat">R</div>
+    <div class="seat">S</div>
+    <div class="seat">T</div>
+    <div class="seat">U</div>
+   </div>
+  </div>`;
+
+ }else if(i%4===2){
+
+  correct=7-pos;
+
+  q=`दो पंक्तियों में प्रत्येक में 6 व्यक्ति हैं। पहली पंक्ति में P बाएँ से ${pos}वें स्थान पर है। दूसरी पंक्ति में उसके ठीक सामने कौन-सा स्थान होगा?`;
+
+  diagram=`
+  <div class="twoRow">
+   <div class="row">
+    <div class="seat">A</div><div class="seat">B</div>
+    <div class="seat">C</div><div class="seat">D</div>
+    <div class="seat">E</div><div class="seat">F</div>
+   </div>
+   <div class="row">
+    <div class="seat">1</div><div class="seat">2</div>
+    <div class="seat">3</div><div class="seat">4</div>
+    <div class="seat">5</div><div class="seat">6</div>
+   </div>
+  </div>`;
+
+ }else if(i%4===3){
+
+  correct=pos+1;
+
+  q=`A के दाईं ओर ${1} व्यक्ति बैठा है और उसके बाद B बैठा है। यदि A का स्थान ${pos} है, तो B का स्थान क्या होगा?`;
+
+ }else{
+
+  correct=6-pos+1;
+
+  q=`एक पंक्ति में 6 विद्यार्थी हैं। C दाएँ से ${pos}वें स्थान पर है। C बाएँ से किस स्थान पर होगा?`;
+
+ }
+
+ add(
+  q,
+  correct,
+  numOptions(correct,i),
+  "मध्यम",
+  diagram
+ );
+}
+
+
+/* =========================================================
+   121–160 : CIRCULAR ARRANGEMENT
+   ========================================================= */
+
+const circlePeople=["A","B","C","D","E","F","G","H"];
+
+for(let i=121;i<=160;i++){
+
+ let base=i-120;
+ let shift=base%8;
+ let correct;
+ let q;
+ let diagram="";
+
+ let arr=circlePeople.slice(shift).concat(circlePeople.slice(0,shift));
+
+ let p=arr[0];
+ let right=arr[1];
+ let left=arr[7];
+ let opposite=arr[4];
+
+ if(i%4===1){
+
+  correct=right;
+
+  q=`8 व्यक्ति एक वृत्त में केंद्र की ओर मुख करके बैठे हैं। ${p} के तुरंत दाईं ओर कौन बैठा है?`;
+
+  diagram=`
+  <div class="circle">
+   ${arr.map((x,j)=>
+   `<div class="person p${j+1}">${x}</div>`).join("")}
+  </div>
+  <b>सभी व्यक्ति केंद्र की ओर मुख किए हैं</b>`;
+
+  add(
+   q,
+   correct,
+   letterOptions(correct,i),
+   "कठिन",
+   diagram
+  );
+
+ }else if(i%4===2){
+
+  correct=left;
+
+  q=`8 व्यक्ति एक वृत्त में केंद्र की ओर मुख करके बैठे हैं। ${p} के तुरंत बाईं ओर कौन बैठा है?`;
+
+  add(
+   q,
+   correct,
+   letterOptions(correct,i),
+   "कठिन",
+   `<div class="circle">
+   ${arr.map((x,j)=>
+   `<div class="person p${j+1}">${x}</div>`).join("")}
+   </div>`
+  );
+
+ }else if(i%4===3){
+
+  correct=opposite;
+
+  q=`8 व्यक्ति वृत्त में बैठे हैं। ${p} के ठीक सामने कौन बैठा है?`;
+
+  add(
+   q,
+   correct,
+   letterOptions(correct,i),
+   "कठिन",
+   `<div class="circle">
+   ${arr.map((x,j)=>
+   `<div class="person p${j+1}">${x}</div>`).join("")}
+   </div>`
+  );
+
+ }else{
+
+  correct=right;
+
+  q=`वृत्त में ${p} के तुरंत बाद clockwise दिशा में कौन बैठा है?`;
+
+  add(
+   q,
+   correct,
+   letterOptions(correct,i),
+   "कठिन",
+   `<div class="circle">
+   ${arr.map((x,j)=>
+   `<div class="person p${j+1}">${x}</div>`).join("")}
+   </div>`
+  );
+ }
+}
+
+
+/* =========================================================
+   161–200 : HARD MIXED
+   ========================================================= */
+
+for(let i=161;i<=200;i++){
+
+ let base=i-160;
+ let correct;
+ let q;
+ let diagram="";
+
+ if(i%5===1){
+
+  let total=30+(base%10);
+  let pos=5+(base%8);
+
+  correct=total-pos+1;
+
+  q=`कुल ${total} व्यक्ति एक पंक्ति में बैठे हैं। A बाएँ से ${pos}वें स्थान पर है। A दाएँ से किस स्थान पर होगा?`;
+
+  diagram=`
+  <div class="row">
+   <div class="seat">बायाँ</div>
+   <div class="arrow">→</div>
+   <div class="seat">A</div>
+   <div class="arrow">→</div>
+   <div class="seat">दायाँ</div>
+  </div>`;
+
+ }else if(i%5===2){
+
+  let p1=5+(base%8);
+  let p2=p1+5+(base%4);
+
+  correct=p2-p1-1;
+
+  q=`A बाएँ से ${p1}वें और B बाएँ से ${p2}वें स्थान पर हैं। इनके बीच कितने व्यक्ति हैं?`;
+
+  diagram=`
+  <div class="row">
+   <div class="seat">A</div>
+   <div class="arrow">?</div>
+   <div class="seat">B</div>
+  </div>`;
+
+ }else if(i%5===3){
+
+  let start=10+(base%15);
+  let m=4+(base%5);
+
+  correct=start+m;
+
+  q=`P बाएँ से ${start}वें स्थान पर है। वह ${m} स्थान दाईं ओर जाता है। फिर उसका नया स्थान क्या होगा?`;
+
+ }else if(i%5===4){
+
+  let total=40+(base%20);
+  let right=6+(base%9);
+
+  correct=total-right+1;
+
+  q=`कुल ${total} विद्यार्थियों की पंक्ति में R दाएँ से ${right}वें स्थान पर है। R बाएँ से किस स्थान पर होगा?`;
+
+  diagram=`
+  <div class="row">
+   <div class="seat">बायाँ</div>
+   <div class="arrow">←</div>
+   <div class="seat">R</div>
+   <div class="arrow">←</div>
+   <div class="seat">दायाँ</div>
+  </div>`;
+
+ }else{
+
+  let p1=8+(base%7);
+  let move=3+(base%5);
+
+  correct=p1-move;
+
+  q=`A बाएँ से ${p1}वें स्थान पर है। वह ${move} स्थान बाईं ओर जाता है। नया स्थान क्या होगा?`;
+
+ }
+
+ add(
+  q,
+  correct,
+  numOptions(correct,i),
+  "बहुत कठिन",
+  diagram
+ );
+}
+
+
+/* =========================================================
+   EXACT 200 CHECK
+   ========================================================= */
+
+if(questions.length!==200){
+
+ document.body.innerHTML=`
+ <div style="padding:30px;font-family:Arial;color:red">
+ <h2>⚠️ Question Count Error</h2>
+ <p>Questions: ${questions.length}</p>
+ </div>`;
+ throw new Error("Seating Arrangement में 200 प्रश्न होने चाहिए।");
+}
+
+console.log("✅ Seating Arrangement Questions:",questions.length);
+
+
+/* =========================================================
+   MIX OPTIONS
+   ========================================================= */
+
+questions.forEach((q,index)=>{
+
+ let correctText=q.o[q.a];
+
+ let shift=(index*3+1)%4;
+
+ let mixed=[];
+
+ for(let i=0;i<4;i++){
+  mixed.push(q.o[(i+shift)%4]);
+ }
+
+ q.o=mixed;
+ q.a=q.o.indexOf(correctText);
+});
+
+
+/* =========================================================
+   QUIZ ENGINE
+   ========================================================= */
+
+let current=0;
+let score=0;
+let answered=false;
+
+
+function showQuestion(){
+
+ answered=false;
+
+ let q=questions[current];
+
+ document.getElementById("progress").innerHTML=
+ `📊 प्रश्न ${current+1} / 200
+ &nbsp; | &nbsp; 🏆 अंक: ${score}`;
+
+ let diagramHTML=q.diagram?
+ `<div class="diagram">${q.diagram}</div>`:"";
+
+ document.getElementById("quizBox").innerHTML=`
+
+ <div class="qno">प्रश्न ${current+1}</div>
+
+ <div class="level">${q.level}</div>
+
+ <div class="questionText">
+ <b>प्रश्न:</b><br>
+ ${q.q}
+ </div>
+
+ ${diagramHTML}
+
+ <b>सही विकल्प चुनिए:</b>
+
+ <div class="options">
+
+ ${q.o.map((x,i)=>`
+
+ <div class="option"
+ onclick="selectOption(${i})">
+
+ <b>${String.fromCharCode(65+i)}.</b>
+ ${x}
+
+ </div>
+
+ `).join("")}
+
+ </div>
+
+ <div id="feedback" class="feedback"></div>
+
+ <button class="next" onclick="nextQuestion()">
+ ${current===199?"🏆 परिणाम देखें":"अगला प्रश्न ➜"}
+ </button>
+ `;
+}
+
+
+function selectOption(index){
+
+ if(answered)return;
+
+ answered=true;
+
+ let q=questions[current];
+
+ let opts=document.querySelectorAll(".option");
+
+ let feedback=document.getElementById("feedback");
+
+ if(index===q.a){
+
+  opts[index].classList.add("correct");
+
+  score++;
+
+  feedback.style.display="block";
+  feedback.style.background="#d9f8df";
+  feedback.style.color="#08752d";
+
+  feedback.innerHTML=
+  `✅ सही! सही उत्तर: विकल्प ${String.fromCharCode(65+q.a)}`;
+
+ }else{
+
+  opts[index].classList.add("wrong");
+
+  opts[q.a].classList.add("correct");
+
+  feedback.style.display="block";
+  feedback.style.background="#ffe0e0";
+  feedback.style.color="#a40000";
+
+  feedback.innerHTML=
+  `❌ गलत! सही उत्तर: विकल्प ${String.fromCharCode(65+q.a)}`;
+ }
+
+ document.getElementById("progress").innerHTML=
+ `📊 प्रश्न ${current+1} / 200
+ &nbsp; | &nbsp; 🏆 अंक: ${score}`;
+}
+
+
+function nextQuestion(){
+
+ if(!answered){
+
+  alert("पहले एक विकल्प चुनिए।");
+
+  return;
+ }
+
+ current++;
+
+ if(current<200){
+
+  showQuestion();
+
+  window.scrollTo({
+   top:0,
+   behavior:"smooth"
+  });
+
+ }else{
+
+  showResult();
+ }
+}
+
+
+function showResult(){
+
+ document.getElementById("quizBox").style.display="none";
+ document.getElementById("progress").style.display="none";
+
+ let percentage=Math.round((score/200)*100);
+
+ let result=document.getElementById("result");
+
+ result.style.display="block";
+
+ result.innerHTML=`
+
+ <h2>🎉 Test Complete!</h2>
+
+ <div style="font-size:34px;font-weight:bold">
+ ${score} / 200
+ </div>
+
+ <p style="font-size:19px">
+ प्रतिशत: <b>${percentage}%</b>
+ </p>
+
+ <p>
+ 🪑 आपने Seating Arrangement के पूरे 200 प्रश्न पूरे किए।
+ </p>
+
+ <button class="restart" onclick="location.reload()">
+ 🔄 फिर से शुरू करें
+ </button>
+ `;
+}
+
+
+/* START */
+showQuestion();
+
+</script>
+
+</body>
+</html>
