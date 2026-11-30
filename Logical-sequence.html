@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Logical Sequence Test | CG Exam Hub</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,"Noto Sans Devanagari",sans-serif;
+ background:linear-gradient(135deg,#eef5ff,#fff7ef);
+ color:#172033;
+}
+
+.header{
+ background:linear-gradient(135deg,#1456b8,#673ab7);
+ color:#fff;
+ text-align:center;
+ padding:18px 10px;
+}
+
+.header h1{
+ margin:0;
+ font-size:23px;
+}
+
+.header p{
+ margin:6px 0 0;
+ font-size:14px;
+}
+
+.container{
+ max-width:850px;
+ margin:auto;
+ padding:14px;
+}
+
+.progress{
+ background:#fff;
+ padding:12px;
+ border-radius:14px;
+ box-shadow:0 3px 12px #0002;
+ margin-bottom:14px;
+ font-weight:bold;
+ color:#174ea6;
+}
+
+.question{
+ background:#fff;
+ padding:17px;
+ border-radius:18px;
+ box-shadow:0 4px 18px #0002;
+}
+
+.qno{
+ font-size:19px;
+ color:#1769e0;
+ font-weight:bold;
+}
+
+.level{
+ display:inline-block;
+ margin:9px 0;
+ padding:5px 10px;
+ border-radius:20px;
+ background:#fff0c7;
+ color:#8a5b00;
+ font-size:12px;
+ font-weight:bold;
+}
+
+.questionText{
+ background:#f3f7ff;
+ border-left:5px solid #2878ee;
+ padding:14px;
+ border-radius:12px;
+ line-height:1.85;
+ margin-bottom:14px;
+}
+
+.sequence{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ align-items:center;
+ gap:7px;
+ margin:15px 0;
+}
+
+.box{
+ min-width:52px;
+ padding:11px 8px;
+ background:#fff;
+ border:2px solid #3978d5;
+ border-radius:10px;
+ font-weight:bold;
+ text-align:center;
+}
+
+.arrow{
+ font-size:20px;
+ color:#555;
+}
+
+.options{
+ margin-top:8px;
+}
+
+.option{
+ background:#fff;
+ border:2px solid #dce3ee;
+ border-radius:13px;
+ padding:13px;
+ margin:10px 0;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.option:hover{
+ border-color:#5791ef;
+ transform:translateY(-1px);
+}
+
+.option.correct{
+ background:#d9f8df;
+ border-color:#16a34a;
+ color:#08752d;
+ font-weight:bold;
+}
+
+.option.wrong{
+ background:#ffe0e0;
+ border-color:#dc2626;
+ color:#a40000;
+ font-weight:bold;
+}
+
+.feedback{
+ display:none;
+ margin-top:15px;
+ padding:13px;
+ border-radius:12px;
+ font-weight:bold;
+}
+
+.next{
+ width:100%;
+ margin-top:15px;
+ border:0;
+ background:linear-gradient(135deg,#1769e0,#673ab7);
+ color:#fff;
+ padding:14px;
+ border-radius:13px;
+ font-size:17px;
+ font-weight:bold;
+}
+
+.result{
+ display:none;
+ background:#fff;
+ border-radius:18px;
+ padding:25px;
+ text-align:center;
+ box-shadow:0 4px 18px #0002;
+}
+
+.result h2{
+ color:#1769e0;
+}
+
+.restart{
+ border:0;
+ background:#1769e0;
+ color:#fff;
+ padding:13px 25px;
+ border-radius:12px;
+ font-size:16px;
+ font-weight:bold;
+}
+
+.home{
+ display:block;
+ text-align:center;
+ margin:15px;
+ color:#1769e0;
+ font-weight:bold;
+ text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>🧠 Logical Sequence Test</h1>
+<p>CG Exam Hub • Reasoning • 200 प्रश्न</p>
+</div>
+
+<div class="container">
+
+<div id="progress" class="progress"></div>
+
+<div id="quizBox" class="question"></div>
+
+<div id="result" class="result"></div>
+
+<a href="index.html" class="home">🏠 CG Exam Hub Home</a>
+
+</div>
+
+<script>
+
+/* =========================================================
+   LOGICAL SEQUENCE
+   EXACTLY 200 QUESTIONS
+   ========================================================= */
+
+const questions=[];
+
+
+/* ---------- helpers ---------- */
+
+function add(q,correct,options,level="मध्यम",diagram=""){
+ questions.push({
+  q,
+  o:options.map(String),
+  correct:String(correct),
+  level,
+  diagram
+ });
+}
+
+function mixOptions(q,index){
+
+ let correct=q.correct;
+ let arr=[...q.o];
+
+ let shift=(index*3+1)%4;
+
+ let mixed=[];
+
+ for(let i=0;i<4;i++){
+  mixed.push(arr[(i+shift)%4]);
+ }
+
+ q.o=mixed;
+ q.a=q.o.indexOf(correct);
+}
+
+function numOptions(correct,seed=0){
+
+ let c=Number(correct);
+
+ let patterns=[
+  [c,c+2,c-1,c+3],
+  [c-2,c,c+3,c+1],
+  [c+3,c-1,c,c+2],
+  [c+1,c+4,c-2,c]
+ ];
+
+ let arr=patterns[seed%4];
+
+ return arr.map(String);
+}
+
+function sequenceBox(arr){
+
+ return `
+ <div class="sequence">
+ ${arr.map(x=>`<div class="box">${x}</div>`).join("")}
+ </div>
+ `;
+}
+
+
+/* =========================================================
+   1–40 : EVENTS / PROCESS ORDER
+   ========================================================= */
+
+const eventSets=[
+
+ ["बीज बोना","अंकुर निकलना","पौधा बनना","फूल आना"],
+ ["कच्चा आम","पका आम","आम तोड़ना","आम खाना"],
+ ["विद्यालय","महाविद्यालय","विश्वविद्यालय","नौकरी"],
+ ["सुबह","दोपहर","शाम","रात"],
+ ["सोचना","योजना बनाना","कार्य करना","परिणाम प्राप्त करना"],
+ ["आवेदन","परीक्षा","परिणाम","नियुक्ति"],
+ ["बचपन","किशोरावस्था","युवावस्था","वृद्धावस्था"],
+ ["बादल बनना","वर्षा","जल एकत्र होना","वाष्पीकरण"],
+ ["लकड़ी","कागज बनना","किताब बनना","पढ़ना"],
+ ["खनिज निकालना","धातु शोधन","वस्तु निर्माण","उपयोग"],
+ ["घर बनाना","नींव","दीवार","छत"],
+ ["दूध निकालना","दूध उबालना","दही जमाना","मक्खन निकालना"],
+ ["फसल बोना","सिंचाई","कटाई","भंडारण"],
+ ["बीज","अंकुर","पौधा","फल"],
+ ["प्रश्न पढ़ना","समझना","उत्तर सोचना","उत्तर लिखना"],
+ ["जन्म","शिक्षा","रोजगार","सेवानिवृत्ति"],
+ ["कच्चा माल","उत्पादन","पैकिंग","बिक्री"],
+ ["टिकट लेना","स्टेशन पहुँचना","ट्रेन में बैठना","यात्रा करना"],
+ ["नक्शा बनाना","सड़क बनाना","यात्रा करना","गंतव्य पहुँचना"],
+ ["पानी पीना","भोजन करना","पाचन","ऊर्जा प्राप्त होना"]
+];
+
+for(let i=1;i<=40;i++){
+
+ let set=eventSets[(i-1)%eventSets.length];
+
+ let rotated=[
+  set[(i+1)%4],
+  set[(i+2)%4],
+  set[(i+3)%4],
+  set[i%4]
+ ];
+
+ let correct=set.join("|");
+
+ add(
+  `निम्नलिखित घटनाओं को सही तार्किक क्रम में लगाने पर सबसे पहले कौन-सी घटना आएगी?`,
+  set[0],
+  [
+   set[0],
+   set[1],
+   set[2],
+   set[3]
+  ],
+  i<=20?"आसान-मध्यम":"मध्यम",
+  sequenceBox(rotated)
+ );
+}
+
+
+/* =========================================================
+   41–80 : WORD SEQUENCE
+   ========================================================= */
+
+const wordSets=[
+ ["शिशु","बालक","किशोर","युवा"],
+ ["सोमवार","मंगलवार","बुधवार","गुरुवार"],
+ ["जनवरी","फरवरी","मार्च","अप्रैल"],
+ ["प्राथमिक","माध्यमिक","उच्चतर माध्यमिक","स्नातक"],
+ ["अंकुर","पौधा","पेड़","फल"],
+ ["कच्चा","अर्धपका","पका","सूखा"],
+ ["गाँव","तहसील","जिला","राज्य"],
+ ["गली","सड़क","राजमार्ग","राष्ट्रीय राजमार्ग"],
+ ["सेकंड","मिनट","घंटा","दिन"],
+ ["मीटर","किलोमीटर","मील","यात्रा"],
+ ["बीज","पौधा","फूल","फल"],
+ ["बच्चा","किशोर","वयस्क","वृद्ध"],
+ ["तांबा","कांसा","पीतल","मिश्रधातु"],
+ ["विचार","योजना","कार्य","सफलता"],
+ ["प्रश्न","उत्तर","परीक्षा","परिणाम"],
+ ["संदेश","प्राप्ति","पढ़ना","उत्तर देना"],
+ ["कच्चा माल","उत्पाद","पैकिंग","बाजार"],
+ ["भूमि","बीज","फसल","भोजन"],
+ ["बादल","वर्षा","नदी","समुद्र"],
+ ["लकड़ी","लुगदी","कागज","पुस्तक"]
+];
+
+for(let i=41;i<=80;i++){
+
+ let set=wordSets[(i-41)%wordSets.length];
+
+ let first=set[0];
+
+ add(
+  `निम्नलिखित में से कौन-सा शब्द दिए गए क्रम में सबसे पहले आएगा?`,
+  first,
+  [set[2],set[0],set[3],set[1]],
+  i<=60?"मध्यम":"कठिन",
+  sequenceBox([
+   set[2],set[3],set[1],set[0]
+  ])
+ );
+}
+
+
+/* =========================================================
+   81–120 : POSITION / LOGICAL ORDER
+   ========================================================= */
+
+for(let i=81;i<=120;i++){
+
+ let base=i-80;
+
+ let total=8+(base%8);
+ let first=2+(base%4);
+ let second=first+2+(base%3);
+
+ let correct=second-first-1;
+
+ add(
+  `एक पंक्ति में A बाएँ से ${first}वें और B बाएँ से ${second}वें स्थान पर है। A और B के बीच कितने व्यक्ति बैठे हैं?`,
+  correct,
+  numOptions(correct,i),
+  "मध्यम",
+  sequenceBox([
+   "बायाँ",
+   `A (${first})`,
+   "→",
+   `B (${second})`,
+   "→",
+   "दायाँ"
+  ])
+ );
+}
+
+
+/* =========================================================
+   121–160 : ALPHABETICAL / NUMBER LOGICAL ORDER
+   ========================================================= */
+
+for(let i=121;i<=160;i++){
+
+ let base=i-120;
+
+ if(i%4===1){
+
+  let a=2+(base%8);
+  let b=a+2;
+  let c=b+3;
+
+  let correct=c-a;
+
+  add(
+   `यदि A का स्थान ${a}, B का स्थान ${b} और C का स्थान ${c} है, तो A से C के बीच कितने अक्षर होंगे?`,
+   correct,
+   numOptions(correct,i),
+   "कठिन",
+   sequenceBox([`A=${a}`,`B=${b}`,`C=${c}`])
+  );
+
+ }else if(i%4===2){
+
+  let n=5+(base%9);
+  let correct=n*(n+1)/2;
+
+  add(
+   `1 से ${n} तक की क्रमिक संख्याओं का योग कितना होगा?`,
+   correct,
+   [
+    correct,
+    correct+5,
+    correct-3,
+    correct+10
+   ],
+   "कठिन",
+   sequenceBox([1,2,3,"…",n])
+  );
+
+ }else if(i%4===3){
+
+  let start=10+(base%10);
+  let step=2+(base%5);
+
+  let seq=[
+   start,
+   start+step,
+   start+step*2,
+   start+step*3
+  ];
+
+  let correct=start+step*4;
+
+  add(
+   `क्रम में अगली संख्या ज्ञात कीजिए: ${seq.join(", ")}, ?`,
+   correct,
+   numOptions(correct,i),
+   "कठिन",
+   sequenceBox([...seq,"?"])
+  );
+
+ }else{
+
+  let start=3+(base%7);
+  let step=3+(base%4);
+
+  let seq=[
+   start,
+   start+step,
+   start+step*2,
+   start+step*3
+  ];
+
+  let correct=start+step*4;
+
+  add(
+   `निम्न क्रम में अगला पद क्या होगा? ${seq.join(" → ")} → ?`,
+   correct,
+   numOptions(correct,i),
+   "कठिन",
+   sequenceBox([...seq,"?"])
+  );
+ }
+}
+
+
+/* =========================================================
+   161–200 : HARD MIXED LOGICAL SEQUENCE
+   ========================================================= */
+
+for(let i=161;i<=200;i++){
+
+ let base=i-160;
+
+ if(i%5===1){
+
+  let a=3+(base%8);
+  let step=2+(base%5);
+
+  let seq=[
+   a,
+   a+step,
+   a+step*2,
+   a+step*3
+  ];
+
+  let correct=a+step*4;
+
+  add(
+   `निम्नलिखित संख्या क्रम में प्रश्नवाचक चिन्ह (?) के स्थान पर क्या आएगा?`,
+   correct,
+   numOptions(correct,i),
+   "बहुत कठिन",
+   sequenceBox([...seq,"?"])
+  );
+
+ }else if(i%5===2){
+
+  let n=4+(base%6);
+
+  let correct=n*(n+1);
+
+  add(
+   `यदि क्रम इस नियम का पालन करता है: n × (n+1), तो n = ${n} के लिए अगला मान क्या होगा?`,
+   correct,
+   [
+    correct,
+    correct+2,
+    correct-2,
+    correct+10
+   ],
+   "बहुत कठिन",
+   sequenceBox(["n","n×(n+1)",`n=${n}`,"?"])
+  );
+
+ }else if(i%5===3){
+
+  let a=5+(base%7);
+  let b=a+3;
+  let c=b+4;
+
+  let correct=c-b;
+
+  add(
+   `A, B और C क्रमशः ${a}, ${b} और ${c} स्थानों पर हैं। B और C के बीच का अंतर कितना है?`,
+   correct,
+   numOptions(correct,i),
+   "बहुत कठिन",
+   sequenceBox([`A=${a}`,`B=${b}`,`C=${c}`])
+  );
+
+ }else if(i%5===4){
+
+  let start=2+(base%6);
+
+  let seq=[
+   start,
+   start*2,
+   start*3,
+   start*4
+  ];
+
+  let correct=start*5;
+
+  add(
+   `क्रम में प्रत्येक पद पिछले पद के समान गुणक से बढ़ रहा है। अगला पद क्या होगा?`,
+   correct,
+   numOptions(correct,i),
+   "बहुत कठिन",
+   sequenceBox([...seq,"?"])
+  );
+
+ }else{
+
+  let first=2+(base%5);
+  let second=first+3;
+  let third=second+5;
+  let fourth=third+7;
+
+  let correct=fourth+9;
+
+  add(
+   `क्रम में बढ़ता अंतर 3, 5, 7, 9 है। अगली संख्या क्या होगी?`,
+   correct,
+   numOptions(correct,i),
+   "बहुत कठिन",
+   sequenceBox([
+    first,
+    second,
+    third,
+    fourth,
+    "?"
+   ])
+  );
+ }
+}
+
+
+/* =========================================================
+   EXACT 200 CHECK
+   ========================================================= */
+
+if(questions.length!==200){
+
+ document.body.innerHTML=`
+ <div style="padding:30px;font-family:Arial;color:red">
+ <h2>⚠️ Question Count Error</h2>
+ <p>Questions generated: ${questions.length}</p>
+ </div>`;
+
+ throw new Error("Logical Sequence में exactly 200 questions चाहिए।");
+}
+
+console.log("✅ TOTAL QUESTIONS =",questions.length);
+
+
+/* =========================================================
+   MIX OPTIONS
+   ========================================================= */
+
+questions.forEach((q,i)=>{
+ mixOptions(q,i);
+});
+
+
+/* =========================================================
+   QUIZ ENGINE
+   ========================================================= */
+
+let current=0;
+let score=0;
+let answered=false;
+
+
+function showQuestion(){
+
+ answered=false;
+
+ const q=questions[current];
+
+ document.getElementById("progress").innerHTML=
+ `📊 प्रश्न ${current+1} / 200
+ &nbsp; | &nbsp; 🏆 अंक: ${score}`;
+
+ let diagram=q.diagram
+ ?`<div class="diagram">${q.diagram}</div>`
+ :"";
+
+ document.getElementById("quizBox").innerHTML=`
+
+ <div class="qno">प्रश्न ${current+1}</div>
+
+ <div class="level">${q.level}</div>
+
+ <div class="questionText">
+ <b>प्रश्न:</b><br>
+ ${q.q}
+ </div>
+
+ ${diagram}
+
+ <b>सही विकल्प चुनिए:</b>
+
+ <div class="options">
+
+ ${q.o.map((x,i)=>`
+
+ <div class="option"
+ onclick="selectOption(${i})">
+
+ <b>${String.fromCharCode(65+i)}.</b>
+ ${x}
+
+ </div>
+
+ `).join("")}
+
+ </div>
+
+ <div id="feedback" class="feedback"></div>
+
+ <button class="next" onclick="nextQuestion()">
+ ${current===199?"🏆 परिणाम देखें":"अगला प्रश्न ➜"}
+ </button>
+ `;
+}
+
+
+function selectOption(index){
+
+ if(answered)return;
+
+ answered=true;
+
+ const q=questions[current];
+
+ const options=document.querySelectorAll(".option");
+
+ const feedback=document.getElementById("feedback");
+
+ if(index===q.a){
+
+  options[index].classList.add("correct");
+
+  score++;
+
+  feedback.style.display="block";
+  feedback.style.background="#d9f8df";
+  feedback.style.color="#08752d";
+
+  feedback.innerHTML=
+  `✅ सही! सही उत्तर: विकल्प ${String.fromCharCode(65+q.a)}`;
+
+ }else{
+
+  options[index].classList.add("wrong");
+
+  options[q.a].classList.add("correct");
+
+  feedback.style.display="block";
+  feedback.style.background="#ffe0e0";
+  feedback.style.color="#a40000";
+
+  feedback.innerHTML=
+  `❌ गलत! सही उत्तर: विकल्प ${String.fromCharCode(65+q.a)}`;
+ }
+
+ document.getElementById("progress").innerHTML=
+ `📊 प्रश्न ${current+1} / 200
+ &nbsp; | &nbsp; 🏆 अंक: ${score}`;
+}
+
+
+function nextQuestion(){
+
+ if(!answered){
+
+  alert("पहले एक विकल्प चुनिए।");
+
+  return;
+ }
+
+ current++;
+
+ if(current<200){
+
+  showQuestion();
+
+  window.scrollTo({
+   top:0,
+   behavior:"smooth"
+  });
+
+ }else{
+
+  showResult();
+ }
+}
+
+
+function showResult(){
+
+ document.getElementById("quizBox").style.display="none";
+ document.getElementById("progress").style.display="none";
+
+ const percentage=Math.round((score/200)*100);
+
+ const result=document.getElementById("result");
+
+ result.style.display="block";
+
+ result.innerHTML=`
+
+ <h2>🎉 Test Complete!</h2>
+
+ <div style="font-size:36px;font-weight:bold">
+ ${score} / 200
+ </div>
+
+ <p style="font-size:19px">
+ प्रतिशत: <b>${percentage}%</b>
+ </p>
+
+ <p>
+ 🧠 Logical Sequence के सभी 200 प्रश्न पूरे हुए।
+ </p>
+
+ <button class="restart" onclick="location.reload()">
+ 🔄 फिर से शुरू करें
+ </button>
+ `;
+}
+
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
