@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Clock Reasoning Test | CG Exam Hub</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,"Noto Sans Devanagari",sans-serif;
+ background:linear-gradient(135deg,#eef5ff,#fff7ed);
+ color:#172033;
+}
+
+.header{
+ background:linear-gradient(135deg,#1456b8,#673ab7);
+ color:#fff;
+ text-align:center;
+ padding:18px 10px;
+}
+
+.header h1{margin:0;font-size:23px}
+.header p{margin:6px 0 0;font-size:14px}
+
+.container{
+ max-width:850px;
+ margin:auto;
+ padding:14px;
+}
+
+.progress{
+ background:#fff;
+ padding:12px;
+ border-radius:14px;
+ box-shadow:0 3px 12px #0002;
+ margin-bottom:14px;
+ font-weight:bold;
+ color:#174ea6;
+}
+
+.card{
+ background:#fff;
+ padding:17px;
+ border-radius:18px;
+ box-shadow:0 4px 18px #0002;
+}
+
+.qno{
+ color:#1769e0;
+ font-size:19px;
+ font-weight:bold;
+}
+
+.level{
+ display:inline-block;
+ margin:9px 0;
+ padding:5px 11px;
+ border-radius:20px;
+ background:#ffe7a8;
+ color:#7a5100;
+ font-size:12px;
+ font-weight:bold;
+}
+
+.question{
+ background:#f3f7ff;
+ border-left:5px solid #2878ee;
+ padding:14px;
+ border-radius:12px;
+ line-height:1.8;
+ margin-bottom:15px;
+}
+
+.clockWrap{
+ display:flex;
+ justify-content:center;
+ margin:18px 0;
+}
+
+.clock{
+ width:245px;
+ height:245px;
+ border:7px solid #1769e0;
+ border-radius:50%;
+ position:relative;
+ background:#fff;
+ box-shadow:0 5px 18px #0002;
+}
+
+.clock:after{
+ content:"";
+ position:absolute;
+ width:12px;
+ height:12px;
+ border-radius:50%;
+ background:#172033;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ z-index:5;
+}
+
+.tick{
+ position:absolute;
+ left:50%;
+ top:50%;
+ width:2px;
+ height:105px;
+ background:#777;
+ transform-origin:50% 100%;
+}
+
+.num{
+ position:absolute;
+ font-weight:bold;
+ font-size:19px;
+ transform:translate(-50%,-50%);
+}
+
+.hand{
+ position:absolute;
+ left:50%;
+ bottom:50%;
+ transform-origin:50% 100%;
+ border-radius:8px;
+}
+
+.hourHand{
+ width:7px;
+ background:#172033;
+}
+
+.minuteHand{
+ width:5px;
+ background:#1769e0;
+}
+
+.secondHand{
+ width:2px;
+ background:#dc2626;
+}
+
+.options{margin-top:8px}
+
+.option{
+ background:#fff;
+ border:2px solid #dce3ee;
+ border-radius:13px;
+ padding:13px;
+ margin:10px 0;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.option:hover{
+ border-color:#5791ef;
+ transform:translateY(-1px);
+}
+
+.option.correct{
+ background:#d9f8df;
+ border-color:#16a34a;
+ color:#08752d;
+ font-weight:bold;
+}
+
+.option.wrong{
+ background:#ffe0e0;
+ border-color:#dc2626;
+ color:#a40000;
+ font-weight:bold;
+}
+
+.feedback{
+ display:none;
+ margin-top:15px;
+ padding:13px;
+ border-radius:12px;
+ font-weight:bold;
+}
+
+.next{
+ width:100%;
+ margin-top:15px;
+ border:0;
+ background:linear-gradient(135deg,#1769e0,#673ab7);
+ color:#fff;
+ padding:14px;
+ border-radius:13px;
+ font-size:17px;
+ font-weight:bold;
+}
+
+.result{
+ display:none;
+ background:#fff;
+ border-radius:18px;
+ padding:25px;
+ text-align:center;
+ box-shadow:0 4px 18px #0002;
+}
+
+.result h2{color:#1769e0}
+
+.restart{
+ border:0;
+ background:#1769e0;
+ color:#fff;
+ padding:13px 25px;
+ border-radius:12px;
+ font-size:16px;
+ font-weight:bold;
+}
+
+.home{
+ display:block;
+ text-align:center;
+ margin:15px;
+ color:#1769e0;
+ font-weight:bold;
+ text-decoration:none;
+}
+
+@media(max-width:500px){
+ .clock{
+  width:220px;
+  height:220px;
+ }
+ .tick{height:92px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>🕐 Clock Reasoning Test</h1>
+<p>CG Exam Hub • Hard → Very Hard • 200 प्रश्न</p>
+</div>
+
+<div class="container">
+
+<div id="progress" class="progress"></div>
+
+<div id="quizBox"></div>
+
+<div id="result" class="result"></div>
+
+<a href="index.html" class="home">🏠 CG Exam Hub Home</a>
+
+</div>
+
+<script>
+
+/* =========================================================
+   CLOCK REASONING
+   EXACTLY 200 QUESTIONS
+   ========================================================= */
+
+const questions=[];
+
+function add(q,correct,options,level,clock){
+ questions.push({
+  q:q,
+  correct:String(correct),
+  options:options.map(String),
+  level:level,
+  clock:clock
+ });
+}
+
+
+/* =========================================================
+   CLOCK DRAWING
+   ========================================================= */
+
+function clockHTML(hour,minute){
+
+ let h=(hour%12)*30 + minute*0.5;
+ let m=minute*6;
+
+ let ticks="";
+
+ for(let i=0;i<12;i++){
+  let deg=i*30;
+  ticks+=`
+   <div class="tick"
+   style="transform:translate(-50%,-100%) rotate(${deg}deg)">
+   </div>`;
+ }
+
+ let nums="";
+
+ const positions=[
+  [50,7],[72,14],[86,31],[92,50],
+  [86,69],[72,86],[50,93],[28,86],
+  [14,69],[8,50],[14,31],[28,14]
+ ];
+
+ positions.forEach((p,i)=>{
+  nums+=`
+  <div class="num"
+  style="left:${p[0]}%;top:${p[1]}%">
+  ${i+1}
+  </div>`;
+ });
+
+ return `
+ <div class="clockWrap">
+  <div class="clock">
+
+   ${ticks}
+   ${nums}
+
+   <div class="hand hourHand"
+   style="
+   height:62px;
+   transform:translateX(-50%) rotate(${h}deg);
+   "></div>
+
+   <div class="hand minuteHand"
+   style="
+   height:88px;
+   transform:translateX(-50%) rotate(${m}deg);
+   "></div>
+
+  </div>
+ </div>
+ `;
+}
+
+
+/* =========================================================
+   OPTION HELPERS
+   ========================================================= */
+
+function timeText(h,m){
+
+ h=((h-1)%12)+1;
+
+ return `${h}:${String(m).padStart(2,"0")}`;
+}
+
+function rotateOptions(arr,seed){
+
+ let s=(seed*3+1)%4;
+
+ return [
+  arr[s%4],
+  arr[(s+1)%4],
+  arr[(s+2)%4],
+  arr[(s+3)%4]
+ ];
+}
+
+
+/* =========================================================
+   1–50 : CLOCK READING
+   ========================================================= */
+
+for(let i=1;i<=50;i++){
+
+ let hour=((i*3)%12)+1;
+ let minute=(i*7)%60;
+
+ let type=i%5;
+
+ if(type===1){
+
+  let correct=timeText(hour,minute);
+
+  add(
+   `घड़ी में घंटे की सुई ${hour} और मिनट की सुई ${minute} मिनट पर है। समय क्या है?`,
+   correct,
+   rotateOptions([
+    correct,
+    timeText(hour,(minute+5)%60),
+    timeText((hour%12)+1,minute),
+    timeText(hour,(minute+10)%60)
+   ],i),
+   "Hard",
+   clockHTML(hour,minute)
+  );
+
+ }else if(type===2){
+
+  let correct=hour;
+
+  add(
+   `दिखाई गई घड़ी में घंटे की सुई किस संख्या के पास है?`,
+   correct,
+   rotateOptions([
+    correct,
+    (hour%12)+1,
+    ((hour+10)%12)+1,
+    ((hour+6)%12)+1
+   ],i),
+   "Hard",
+   clockHTML(hour,minute)
+  );
+
+ }else if(type===3){
+
+  let correct=minute;
+
+  add(
+   `दिखाई गई घड़ी में मिनट की सुई कितने मिनट दर्शा रही है?`,
+   correct,
+   rotateOptions([
+    correct,
+    (minute+5)%60,
+    (minute+10)%60,
+    (minute+15)%60
+   ],i),
+   "Hard",
+   clockHTML(hour,minute)
+  );
+
+ }else if(type===4){
+
+  let newH=hour;
+  let newM=(minute+15)%60;
+
+  add(
+   `दिखाई गई घड़ी से 15 मिनट बाद का समय क्या होगा?`,
+   timeText(newH,newM),
+   rotateOptions([
+    timeText(newH,newM),
+    timeText(newH,(newM+5)%60),
+    timeText((newH%12)+1,newM),
+    timeText(newH,(newM+10)%60)
+   ],i),
+   "Hard",
+   clockHTML(hour,minute)
+  );
+
+ }else{
+
+  let newH=hour;
+  let newM=(minute+30)%60;
+
+  add(
+   `दिखाई गई घड़ी से 30 मिनट बाद का समय क्या होगा?`,
+   timeText(newH,newM),
+   rotateOptions([
+    timeText(newH,newM),
+    timeText((newH%12)+1,newM),
+    timeText(newH,(newM+10)%60),
+    timeText(newH,(newM+20)%60)
+   ],i),
+   "Hard",
+   clockHTML(hour,minute)
+  );
+ }
+}
+
+
+/* =========================================================
+   51–100 : ANGLE BETWEEN HANDS
+   ========================================================= */
+
+for(let i=51;i<=100;i++){
+
+ let hour=((i*2)%12)+1;
+ let minute=(i*9)%60;
+
+ let angle=Math.abs(
+  (hour*30+minute*0.5)-(minute*6)
+ );
+
+ if(angle>180)angle=360-angle;
+
+ let correct=Number.isInteger(angle)
+ ? angle
+ : Number(angle.toFixed(1));
+
+ let options=[
+  correct,
+  Math.abs(correct-30),
+  correct+30,
+  Math.abs(180-correct)
+ ];
+
+ options=[...new Set(options)];
+
+ while(options.length<4){
+  options.push(correct+options.length*15);
+ }
+
+ add(
+  `दिखाई गई घड़ी में घंटे और मिनट की सुई के बीच छोटा कोण कितना है?`,
+  correct,
+  rotateOptions(options,i),
+  "Very Hard",
+  clockHTML(hour,minute)
+ );
+}
+
+
+/* =========================================================
+   101–130 : TIME AFTER / BEFORE
+   ========================================================= */
+
+for(let i=101;i<=130;i++){
+
+ let hour=((i*5)%12)+1;
+ let minute=(i*4)%60;
+
+ let change=15+(i%6)*5;
+
+ let afterMinutes=hour*60+minute+change;
+
+ let ah=Math.floor(afterMinutes/60)%12;
+ if(ah===0)ah=12;
+
+ let am=afterMinutes%60;
+
+ let correct=timeText(ah,am);
+
+ add(
+  `${timeText(hour,minute)} बजे से ${change} मिनट बाद का समय क्या होगा?`,
+  correct,
+  rotateOptions([
+   correct,
+   timeText(ah,(am+5)%60),
+   timeText((ah%12)+1,am),
+   timeText(ah,(am+10)%60)
+  ],i),
+  "Very Hard",
+  clockHTML(hour,minute)
+ );
+}
+
+
+/* =========================================================
+   131–160 : TIME BEFORE
+   ========================================================= */
+
+for(let i=131;i<=160;i++){
+
+ let hour=((i*4)%12)+1;
+ let minute=(i*5)%60;
+
+ let change=20+(i%5)*5;
+
+ let total=hour*60+minute-change;
+
+ while(total<0)total+=720;
+
+ let bh=Math.floor(total/60)%12;
+ if(bh===0)bh=12;
+
+ let bm=total%60;
+
+ let correct=timeText(bh,bm);
+
+ add(
+  `${timeText(hour,minute)} बजे से ${change} मिनट पहले का समय क्या था?`,
+  correct,
+  rotateOptions([
+   correct,
+   timeText(bh,(bm+5)%60),
+   timeText((bh+1)%12 || 12,bm),
+   timeText(bh,(bm+10)%60)
+  ],i),
+  "Very Hard",
+  clockHTML(hour,minute)
+ );
+}
+
+
+/* =========================================================
+   161–180 : CLOCK HAND MOVEMENT
+   ========================================================= */
+
+for(let i=161;i<=180;i++){
+
+ let hour=((i*3)%12)+1;
+ let minute=(i*11)%60;
+
+ let change=10+(i%7)*5;
+
+ let minutePosition=(minute+change)%60;
+
+ let correct=minutePosition;
+
+ add(
+  `यदि मिनट की सुई ${change} मिनट आगे बढ़ती है, तो वह किस मिनट को दर्शाएगी?`,
+  correct,
+  rotateOptions([
+   correct,
+   (correct+5)%60,
+   (correct+10)%60,
+   (correct+15)%60
+  ],i),
+  "Very Hard",
+  clockHTML(hour,minute)
+ );
+}
+
+
+/* =========================================================
+   181–200 : ADVANCED CLOCK
+   ========================================================= */
+
+for(let i=181;i<=200;i++){
+
+ let hour=((i*7)%12)+1;
+ let minute=(i*13)%60;
+
+ let angle=Math.abs(
+  (hour*30+minute*0.5)-(minute*6)
+ );
+
+ if(angle>180)angle=360-angle;
+
+ if(i%4===1){
+
+  let correct=Number(angle.toFixed(1));
+
+  add(
+   `दिखाई गई घड़ी में दोनों सुइयों के बीच छोटा कोण कितने डिग्री है?`,
+   correct,
+   rotateOptions([
+    correct,
+    Number((angle+30).toFixed(1)),
+    Number(Math.abs(angle-30).toFixed(1)),
+    Number((180-angle).toFixed(1))
+   ],i),
+   "अत्यंत कठिन",
+   clockHTML(hour,minute)
+  );
+
+ }else if(i%4===2){
+
+  let h=(hour%12)*30+minute*.5;
+
+  let correct=Number(h.toFixed(1));
+
+  add(
+   `मिनट की सुई को छोड़कर, घंटे की सुई का 12 बजे की स्थिति से कोण कितना है?`,
+   correct,
+   rotateOptions([
+    correct,
+    Number((correct+30).toFixed(1)),
+    Number(Math.abs(correct-30).toFixed(1)),
+    Number((360-correct).toFixed(1))
+   ],i),
+   "अत्यंत कठिन",
+   clockHTML(hour,minute)
+  );
+
+ }else if(i%4===3){
+
+  let correct=(minute*6);
+
+  add(
+   `मिनट की सुई 12 बजे की स्थिति से कितने डिग्री घूम चुकी है?`,
+   correct,
+   rotateOptions([
+    correct,
+    Math.abs(correct-30),
+    correct+30,
+    Math.abs(360-correct)
+   ],i),
+   "अत्यंत कठिन",
+   clockHTML(hour,minute)
+  );
+
+ }else{
+
+  let correct=Math.abs(
+   ((hour%12)*30+minute*.5)-(minute*6)
+  );
+
+  if(correct>180)correct=360-correct;
+
+  correct=Number(correct.toFixed(1));
+
+  add(
+   `घड़ी की दोनों सुइयों के बीच न्यून कोण ज्ञात कीजिए।`,
+   correct,
+   rotateOptions([
+    correct,
+    Number((correct+15).toFixed(1)),
+    Number(Math.abs(correct-15).toFixed(1)),
+    Number((180-correct).toFixed(1))
+   ],i),
+   "अत्यंत कठिन",
+   clockHTML(hour,minute)
+  );
+ }
+}
+
+
+/* =========================================================
+   EXACT 200 CHECK
+   ========================================================= */
+
+if(questions.length!==200){
+
+ document.body.innerHTML=`
+ <div style="padding:30px;font-family:Arial;color:red">
+ <h2>⚠️ Question Count Error</h2>
+ <p>Generated Questions: ${questions.length}</p>
+ </div>`;
+
+ throw new Error("Clock test में exactly 200 questions होने चाहिए।");
+}
+
+console.log("✅ TOTAL CLOCK QUESTIONS =",questions.length);
+
+
+/* =========================================================
+   QUIZ ENGINE
+   ========================================================= */
+
+let current=0;
+let score=0;
+let answered=false;
+
+
+function showQuestion(){
+
+ answered=false;
+
+ const q=questions[current];
+
+ document.getElementById("progress").innerHTML=
+ `🕐 प्रश्न ${current+1} / 200
+ &nbsp; | &nbsp; 🏆 अंक: ${score}`;
+
+ document.getElementById("quizBox").innerHTML=`
+
+ <div class="card">
+
+  <div class="qno">
+   प्रश्न ${current+1}
+  </div>
+
+  <div class="level">
+   ${q.level}
+  </div>
+
+  <div class="question">
+   <b>प्रश्न:</b><br>
+   ${q.q}
+  </div>
+
+  ${q.clock}
+
+  <b>सही विकल्प चुनिए:</b>
+
+  <div class="options">
+
+   ${q.options.map((x,i)=>`
+
+    <div class="option"
+    onclick="selectOption(${i})">
+
+     <b>${String.fromCharCode(65+i)}.</b>
+     ${x}
+
+    </div>
+
+   `).join("")}
+
+  </div>
+
+  <div id="feedback" class="feedback"></div>
+
+  <button class="next" onclick="nextQuestion()">
+   ${current===199?"🏆 परिणाम देखें":"अगला प्रश्न ➜"}
+  </button>
+
+ </div>
+ `;
+}
+
+
+function selectOption(index){
+
+ if(answered)return;
+
+ answered=true;
+
+ const q=questions[current];
+
+ const options=document.querySelectorAll(".option");
+
+ const feedback=document.getElementById("feedback");
+
+ let correctIndex=q.options.indexOf(q.correct);
+
+ if(index===correctIndex){
+
+  options[index].classList.add("correct");
+
+  score++;
+
+  feedback.style.display="block";
+  feedback.style.background="#d9f8df";
+  feedback.style.color="#08752d";
+
+  feedback.innerHTML=
+  `✅ सही! सही उत्तर: विकल्प ${String.fromCharCode(65+correctIndex)}`;
+
+ }else{
+
+  options[index].classList.add("wrong");
+
+  options[correctIndex].classList.add("correct");
+
+  feedback.style.display="block";
+  feedback.style.background="#ffe0e0";
+  feedback.style.color="#a40000";
+
+  feedback.innerHTML=
+  `❌ गलत! सही उत्तर: विकल्प ${String.fromCharCode(65+correctIndex)}`;
+ }
+
+ document.getElementById("progress").innerHTML=
+ `🕐 प्रश्न ${current+1} / 200
+ &nbsp; | &nbsp; 🏆 अंक: ${score}`;
+}
+
+
+function nextQuestion(){
+
+ if(!answered){
+
+  alert("पहले एक विकल्प चुनिए।");
+  return;
+ }
+
+ current++;
+
+ if(current<200){
+
+  showQuestion();
+
+  window.scrollTo({
+   top:0,
+   behavior:"smooth"
+  });
+
+ }else{
+
+  showResult();
+ }
+}
+
+
+function showResult(){
+
+ document.getElementById("quizBox").style.display="none";
+ document.getElementById("progress").style.display="none";
+
+ const percentage=Math.round((score/200)*100);
+
+ const result=document.getElementById("result");
+
+ result.style.display="block";
+
+ result.innerHTML=`
+
+ <h2>🎉 Clock Test Complete!</h2>
+
+ <div style="font-size:38px;font-weight:bold">
+ ${score} / 200
+ </div>
+
+ <p style="font-size:20px">
+ प्रतिशत: <b>${percentage}%</b>
+ </p>
+
+ <p>
+ 🕐 Clock Reasoning के सभी 200 प्रश्न पूरे हुए।
+ </p>
+
+ <button class="restart" onclick="location.reload()">
+ 🔄 फिर से शुरू करें
+ </button>
+ `;
+}
+
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
