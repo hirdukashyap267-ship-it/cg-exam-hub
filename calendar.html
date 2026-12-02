@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calendar Reasoning Quiz 200 | CG Exam Hub</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial,"Noto Sans Devanagari",sans-serif;
+    background:linear-gradient(135deg,#eef4ff,#f8fbff,#eefcf7);
+    color:#172033;
+}
+
+header{
+    background:linear-gradient(135deg,#075985,#2563eb,#4f46e5);
+    color:white;
+    text-align:center;
+    padding:18px 12px;
+    box-shadow:0 4px 15px #0002;
+}
+
+header h1{
+    margin:0;
+    font-size:25px;
+}
+
+header p{
+    margin:7px 0 0;
+    font-size:14px;
+}
+
+.container{
+    max-width:850px;
+    margin:auto;
+    padding:15px;
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+}
+
+.badge{
+    background:white;
+    padding:9px 13px;
+    border-radius:12px;
+    box-shadow:0 3px 12px #0001;
+    font-weight:bold;
+}
+
+.question-card{
+    background:white;
+    border-radius:20px;
+    padding:19px;
+    box-shadow:0 5px 20px #0002;
+}
+
+.level{
+    display:inline-block;
+    background:#fff0c2;
+    color:#8a5a00;
+    padding:6px 11px;
+    border-radius:20px;
+    font-weight:bold;
+    font-size:13px;
+    margin-bottom:12px;
+}
+
+.question{
+    font-size:19px;
+    line-height:1.7;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.calendar-box{
+    background:linear-gradient(135deg,#eff6ff,#eef2ff);
+    border:1px solid #dbeafe;
+    border-radius:15px;
+    padding:14px;
+    margin:12px 0 18px;
+    text-align:center;
+}
+
+.calendar-icon{
+    font-size:55px;
+}
+
+.date-big{
+    font-size:23px;
+    font-weight:800;
+    color:#1d4ed8;
+    margin-top:4px;
+}
+
+.options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.option{
+    border:2px solid #dbe3ef;
+    background:white;
+    padding:14px;
+    border-radius:14px;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+    text-align:left;
+}
+
+.option:hover{
+    background:#f1f7ff;
+    transform:translateY(-2px);
+}
+
+.option.correct{
+    background:#bbf7d0;
+    border-color:#16a34a;
+    color:#166534;
+}
+
+.option.wrong{
+    background:#fecaca;
+    border-color:#dc2626;
+    color:#991b1b;
+}
+
+.feedback{
+    margin-top:15px;
+    padding:13px;
+    border-radius:12px;
+    display:none;
+    font-weight:bold;
+    line-height:1.5;
+}
+
+.next{
+    width:100%;
+    margin-top:15px;
+    padding:14px;
+    border:0;
+    border-radius:14px;
+    background:linear-gradient(135deg,#2563eb,#4f46e5);
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    display:none;
+}
+
+.result{
+    display:none;
+    background:white;
+    border-radius:20px;
+    padding:30px 20px;
+    text-align:center;
+    box-shadow:0 5px 20px #0002;
+}
+
+.result h2{
+    color:#2563eb;
+}
+
+.restart{
+    border:0;
+    background:#16a34a;
+    color:white;
+    padding:13px 25px;
+    border-radius:12px;
+    font-weight:bold;
+    font-size:16px;
+}
+
+.formula{
+    background:#f8fafc;
+    border-left:4px solid #2563eb;
+    padding:10px;
+    border-radius:8px;
+    margin:10px 0;
+    font-size:14px;
+    color:#334155;
+}
+
+@media(max-width:600px){
+
+    header h1{
+        font-size:21px;
+    }
+
+    .question{
+        font-size:17px;
+    }
+
+    .options{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📅 CG Exam Hub — Calendar Reasoning</h1>
+    <p>Hard + Very Hard • 200 महत्वपूर्ण प्रश्न</p>
+</header>
+
+<div class="container">
+
+    <div class="top">
+        <div class="badge" id="progress">प्रश्न 1 / 200</div>
+        <div class="badge" id="score">स्कोर: 0</div>
+    </div>
+
+    <div id="quizArea">
+
+        <div class="question-card">
+
+            <div class="level" id="level">🔥 HARD</div>
+
+            <div class="question" id="question"></div>
+
+            <div id="calendarBox"></div>
+
+            <div class="options" id="options"></div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <button class="next" id="nextBtn" onclick="nextQuestion()">
+                अगला प्रश्न ➜
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="result" id="result">
+
+        <h2>🎉 Calendar Quiz पूरा हुआ!</h2>
+
+        <p id="finalScore"></p>
+
+        <p id="finalMessage"></p>
+
+        <button class="restart" onclick="location.reload()">
+            फिर से शुरू करें
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* =========================================================
+   CALENDAR ENGINE
+   सभी calculations JavaScript Date के बजाय
+   UTC आधारित हैं ताकि timezone problem न हो।
+========================================================= */
+
+const DAY_NAMES = [
+    "रविवार",
+    "सोमवार",
+    "मंगलवार",
+    "बुधवार",
+    "गुरुवार",
+    "शुक्रवार",
+    "शनिवार"
+];
+
+const MONTH_NAMES = [
+    "जनवरी",
+    "फरवरी",
+    "मार्च",
+    "अप्रैल",
+    "मई",
+    "जून",
+    "जुलाई",
+    "अगस्त",
+    "सितंबर",
+    "अक्टूबर",
+    "नवंबर",
+    "दिसंबर"
+];
+
+function makeDate(y,m,d){
+    return new Date(Date.UTC(y,m-1,d));
+}
+
+function dayIndex(y,m,d){
+    return makeDate(y,m,d).getUTCDay();
+}
+
+function dayName(y,m,d){
+    return DAY_NAMES[dayIndex(y,m,d)];
+}
+
+function dateAfter(y,m,d,n){
+    let x=makeDate(y,m,d);
+    x.setUTCDate(x.getUTCDate()+n);
+
+    return {
+        y:x.getUTCFullYear(),
+        m:x.getUTCMonth()+1,
+        d:x.getUTCDate()
+    };
+}
+
+function dateBefore(y,m,d,n){
+    return dateAfter(y,m,d,-n);
+}
+
+function diffDays(y1,m1,d1,y2,m2,d2){
+    let a=makeDate(y1,m1,d1);
+    let b=makeDate(y2,m2,d2);
+
+    return Math.round(
+        (b-a)/(1000*60*60*24)
+    );
+}
+
+function isLeap(y){
+    return (y%400===0) || (y%4===0 && y%100!==0);
+}
+
+function daysInYear(y){
+    return isLeap(y)?366:365;
+}
+
+function daysInMonth(y,m){
+    return new Date(Date.UTC(y,m,0)).getUTCDate();
+}
+
+function addDaysToWeek(startIndex,n){
+    return (startIndex + n%7 + 7)%7;
+}
+
+function formatDate(y,m,d){
+    return `${d} ${MONTH_NAMES[m-1]} ${y}`;
+}
+
+function calendarCard(text){
+
+    return `
+    <div class="calendar-box">
+        <div class="calendar-icon">📅</div>
+        <div class="date-big">${text}</div>
+    </div>
+    `;
+}
+
+
+/* =========================================================
+   OPTION GENERATOR
+========================================================= */
+
+function createOptions(answer){
+
+    let vals=[];
+    let candidates=[
+        answer+1,
+        answer-1,
+        answer+2,
+        answer-2,
+        answer+3,
+        answer-3,
+        answer+7,
+        answer-7,
+        answer+14,
+        answer-14
+    ];
+
+    candidates.forEach(v=>{
+
+        if(
+            Number.isFinite(v) &&
+            !vals.includes(v) &&
+            v!==answer
+        ){
+            vals.push(v);
+        }
+
+    });
+
+    while(vals.length<3){
+
+        let v=answer+vals.length+11;
+
+        if(!vals.includes(v) && v!==answer){
+            vals.push(v);
+        }
+    }
+
+    vals=vals.slice(0,3);
+
+    vals.push(answer);
+
+    for(let i=vals.length-1;i>0;i--){
+
+        let j=Math.floor(Math.random()*(i+1));
+
+        [vals[i],vals[j]]=
+        [vals[j],vals[i]];
+    }
+
+    return vals;
+}
+
+
+/* =========================================================
+   QUESTIONS
+========================================================= */
+
+let questions=[];
+
+
+/* =========================================================
+   TYPE 1
+   Date के कुछ दिन बाद कौन-सा दिन?
+========================================================= */
+
+for(let i=0;i<25;i++){
+
+    let y=2020+(i%7);
+    let m=1+(i%12);
+    let max=daysInMonth(y,m);
+    let d=5+((i*3)%Math.min(20,max-4));
+
+    let n=35+i;
+
+    let result=dateAfter(y,m,d,n);
+
+    let ans=dayName(result.y,result.m,result.d);
+
+    questions.push({
+        level:"🔥 HARD",
+        text:
+        `यदि ${formatDate(y,m,d)} को ${dayName(y,m,d)} है, `+
+        `तो इस तारीख से ठीक ${n} दिन बाद कौन-सा वार होगा? `+
+        `ध्यान रखें कि बीच में आने वाले महीनों के अलग-अलग दिनों तथा `+
+        `लीप वर्ष को भी सही रूप से ध्यान में रखना है।`,
+        answer:ans,
+        optionsType:"day",
+        card:formatDate(y,m,d)
+    });
+}
+
+
+/* =========================================================
+   TYPE 2
+   Date के पहले/बाद exact day
+========================================================= */
+
+for(let i=0;i<25;i++){
+
+    let y=2018+(i%9);
+    let m=2+(i%11);
+    let max=daysInMonth(y,m);
+    let d=3+((i*5)%(max-2));
+
+    let n=40+(i*2);
+
+    let result=dateBefore(y,m,d,n);
+
+    let ans=dayName(result.y,result.m,result.d);
+
+    questions.push({
+        level:"🔥 VERY HARD",
+        text:
+        `एक महत्वपूर्ण परीक्षा की तारीख ${formatDate(y,m,d)} है। `+
+        `परीक्षा की तारीख से ${n} दिन पहले कौन-सा वार था? `+
+        `गणना करते समय वर्ष बदलने की स्थिति तथा फरवरी के दिनों को भी `+
+        `ध्यान में रखना है।`,
+        answer:ans,
+        optionsType:"day",
+        card:formatDate(y,m,d)
+    });
+}
+
+
+/* =========================================================
+   TYPE 3
+   दो dates के बीच days
+========================================================= */
+
+for(let i=0;i<25;i++){
+
+    let y1=2019+(i%8);
+    let m1=1+(i%8);
+    let d1=4+(i%15);
+
+    let extra=90+(i*7);
+
+    let r=dateAfter(y1,m1,d1,extra);
+
+    let ans=diffDays(
+        y1,m1,d1,
+        r.y,r.m,r.d
+    );
+
+    questions.push({
+        level:"🧠 VERY HARD",
+        text:
+        `मान लीजिए ${formatDate(y1,m1,d1)} से किसी दूसरी तारीख तक `+
+        `ठीक ${extra} दिन का अंतर है। यदि दोनों तारीखों के बीच `+
+        `हर दिन को क्रम से गिना जाए, तो वास्तविक दिन-अंतर कितना होगा? `+
+        `लीप वर्ष और अलग-अलग महीनों की दिन-संख्या को ध्यान में रखें।`,
+        answer:ans,
+        optionsType:"number",
+        card:
+        `${formatDate(y1,m1,d1)} → ${formatDate(r.y,r.m,r.d)}`
+    });
+}
+
+
+/* =========================================================
+   TYPE 4
+   Leap Year
+========================================================= */
+
+for(let i=0;i<25;i++){
+
+    let y=1900+(i*8);
+
+    if(y%4!==0){
+        y += (4-y%4);
+    }
+
+    let leap=isLeap(y);
+
+    let ans=leap?366:365;
+
+    questions.push({
+        level:"🔥 VERY HARD",
+        text:
+        `वर्ष ${y} के बारे में ध्यानपूर्वक विचार कीजिए। `+
+        `यदि यह पता लगाना हो कि इस वर्ष में कुल कितने दिन होंगे, `+
+        `तो 4 से विभाज्यता के साथ-साथ 100 और 400 वाले नियम को भी लागू करें। `+
+        `इस वर्ष में कुल कितने दिन होंगे?`,
+        answer:ans,
+        optionsType:"number",
+        card:`वर्ष ${y}`
+    });
+}
+
+
+/* =========================================================
+   TYPE 5
+   किसी date का day + आगे date
+========================================================= */
+
+for(let i=0;i<25;i++){
+
+    let y=2021+(i%5);
+    let m=1+(i%12);
+    let max=daysInMonth(y,m);
+    let d=2+((i*4)%(max-2));
+
+    let firstDay=dayIndex(y,m,d);
+
+    let n=100+(i*3);
+
+    let r=dateAfter(y,m,d,n);
+
+    let ans=dayName(r.y,r.m,r.d);
+
+    questions.push({
+        level:"💀 EXTREME",
+        text:
+        `एक कैलेंडर में ${formatDate(y,m,d)} को ${dayName(y,m,d)} है। `+
+        `अब बिना किसी तारीख को छोड़े ${n} दिन आगे बढ़ने पर जो तारीख आएगी, `+
+        `उस दिन का वार क्या होगा? `+
+        `ध्यान दें कि केवल ${n} को 7 से भाग देना पर्याप्त नहीं है; `+
+        `तारीख और वर्ष परिवर्तन को भी सही समझना होगा।`,
+        answer:ans,
+        optionsType:"day",
+        card:formatDate(y,m,d)
+    });
+}
+
+
+/* =========================================================
+   TYPE 6
+   Month length + weekday shift
+========================================================= */
+
+for(let i=0;i<25;i++){
+
+    let y=2022+(i%4);
+    let m=1+(i%12);
+
+    let first=dayIndex(y,m,1);
+    let dim=daysInMonth(y,m);
+
+    let last=addDaysToWeek(first,dim-1);
+
+    let ans=DAY_NAMES[last];
+
+    questions.push({
+        level:"🔥 HARD+",
+        text:
+        `वर्ष ${y} के ${MONTH_NAMES[m-1]} महीने की पहली तारीख `+
+        `${dayName(y,m,1)} है। इस महीने में ${dim} दिन हैं। `+
+        `अब बिना पूरा कैलेंडर बनाए बताइए कि इसी महीने की अंतिम तारीख `+
+        `कौन-से वार को पड़ेगी?`,
+        answer:ans,
+        optionsType:"day",
+        card:
+        `${MONTH_NAMES[m-1]} ${y}<br>
+         पहली तारीख: ${dayName(y,m,1)}`
+    });
+}
+
+
+/* =========================================================
+   TYPE 7
+   1 January से target date तक weekday
+========================================================= */
+
+for(let i=0;i<25;i++){
+
+    let y=2017+(i%10);
+    let m=2+(i%11);
+    let max=daysInMonth(y,m);
+    let d=1+((i*6)%(max));
+
+    let days=diffDays(
+        y,1,1,
+        y,m,d
+    );
+
+    let ans=dayName(y,m,d);
+
+    questions.push({
+        level:"🧠 VERY HARD",
+        text:
+        `वर्ष ${y} की 1 जनवरी को ${dayName(y,1,1)} माना जाए। `+
+        `अब 1 जनवरी से ${formatDate(y,m,d)} तक बीते हुए दिनों की संख्या `+
+        `निकालकर तथा सप्ताह के 7-दिन के चक्र का प्रयोग करके बताइए कि `+
+        `${formatDate(y,m,d)} को कौन-सा वार होगा?`,
+        answer:ans,
+        optionsType:"day",
+        card:
+        `1 जनवरी ${y}<br>↓<br>${formatDate(y,m,d)}`
+    });
+}
+
+
+/* =========================================================
+   TYPE 8
+   Multi-step date problem
+========================================================= */
+
+for(let i=0;i<25;i++){
+
+    let y=2020+(i%6);
+    let m=3+(i%9);
+    let max=daysInMonth(y,m);
+    let d=4+((i*2)%(max-3));
+
+    let a=17+(i%13);
+    let b=23+(i%11);
+
+    let r1=dateAfter(y,m,d,a);
+    let r2=dateBefore(r1.y,r1.m,r1.d,b);
+
+    let ans=dayName(r2.y,r2.m,r2.d);
+
+    questions.push({
+        level:"💀 EXTREME",
+        text:
+        `मान लीजिए ${formatDate(y,m,d)} से पहले ${a} दिन आगे बढ़ते हैं `+
+        `और प्राप्त तारीख से फिर ${b} दिन पीछे आते हैं। `+
+        `अब जो अंतिम तारीख प्राप्त होती है, उस तारीख का वार क्या होगा? `+
+        `सवाल को हल करते समय वर्ष/महीना बदलने की सम्भावना को नज़रअंदाज़ न करें।`,
+        answer:ans,
+        optionsType:"day",
+        card:
+        `${formatDate(y,m,d)}<br>
+         + ${a} दिन<br>
+         − ${b} दिन`
+    });
+}
+
+
+/* =========================================================
+   EXACT 200 CHECK
+========================================================= */
+
+if(questions.length !== 200){
+
+    throw new Error(
+        "Calendar Quiz में 200 प्रश्न नहीं हैं। वर्तमान संख्या: "
+        + questions.length
+    );
+
+}
+
+
+/* =========================================================
+   QUIZ SYSTEM
+========================================================= */
+
+let current=0;
+let score=0;
+let answered=false;
+
+const questionEl=
+    document.getElementById("question");
+
+const optionsEl=
+    document.getElementById("options");
+
+const feedbackEl=
+    document.getElementById("feedback");
+
+const nextBtn=
+    document.getElementById("nextBtn");
+
+const progressEl=
+    document.getElementById("progress");
+
+const scoreEl=
+    document.getElementById("score");
+
+const levelEl=
+    document.getElementById("level");
+
+const calendarBox=
+    document.getElementById("calendarBox");
+
+
+function getOptions(q){
+
+    if(q.optionsType==="day"){
+
+        let correct=q.answer;
+
+        let index=DAY_NAMES.indexOf(correct);
+
+        let vals=[
+            DAY_NAMES[(index+1)%7],
+            DAY_NAMES[(index+2)%7],
+            DAY_NAMES[(index+4)%7],
+            correct
+        ];
+
+        for(let i=vals.length-1;i>0;i--){
+
+            let j=Math.floor(Math.random()*(i+1));
+
+            [vals[i],vals[j]]=
+            [vals[j],vals[i]];
+        }
+
+        return vals;
+    }
+
+    return createOptions(q.answer);
+}
+
+
+function loadQuestion(){
+
+    answered=false;
+
+    let q=questions[current];
+
+    progressEl.innerText=
+        `प्रश्न ${current+1} / 200`;
+
+    scoreEl.innerText=
+        `स्कोर: ${score}`;
+
+    levelEl.innerText=q.level;
+
+    questionEl.innerText=q.text;
+
+    calendarBox.innerHTML=
+        calendarCard(q.card);
+
+    feedbackEl.style.display="none";
+
+    feedbackEl.innerHTML="";
+
+    nextBtn.style.display="none";
+
+    optionsEl.innerHTML="";
+
+    let opts=getOptions(q);
+
+    opts.forEach((value,index)=>{
+
+        let btn=document.createElement("button");
+
+        btn.className="option";
+
+        btn.innerHTML=
+            `(${String.fromCharCode(65+index)}) ${value}`;
+
+        btn.onclick=()=>{
+            checkAnswer(btn,value,q.answer);
+        };
+
+        optionsEl.appendChild(btn);
+
+    });
+}
+
+
+function checkAnswer(button,value,correct){
+
+    if(answered) return;
+
+    answered=true;
+
+    let all=
+        document.querySelectorAll(".option");
+
+    let isCorrect=
+        String(value)===String(correct);
+
+    if(isCorrect){
+
+        button.classList.add("correct");
+
+        score++;
+
+        scoreEl.innerText=
+            `स्कोर: ${score}`;
+
+        feedbackEl.style.display="block";
+
+        feedbackEl.style.background="#dcfce7";
+
+        feedbackEl.style.color="#166534";
+
+        feedbackEl.innerHTML=
+            `✅ सही!<br>
+             सही उत्तर: ${correct}`;
+
+    }else{
+
+        button.classList.add("wrong");
+
+        all.forEach(btn=>{
+
+            if(
+                btn.innerText.includes(
+                    String(correct)
+                )
+            ){
+                btn.classList.add("correct");
+            }
+
+        });
+
+        feedbackEl.style.display="block";
+
+        feedbackEl.style.background="#fee2e2";
+
+        feedbackEl.style.color="#991b1b";
+
+        feedbackEl.innerHTML=
+            `❌ गलत!<br>
+             सही उत्तर: ${correct}`;
+    }
+
+    nextBtn.style.display="block";
+}
+
+
+function nextQuestion(){
+
+    current++;
+
+    if(current>=questions.length){
+
+        document.getElementById("quizArea")
+            .style.display="none";
+
+        document.getElementById("result")
+            .style.display="block";
+
+        document.getElementById("finalScore")
+            .innerHTML=
+            `<b>आपका स्कोर: ${score} / 200</b>`;
+
+        let percent=
+            (score/200)*100;
+
+        if(percent>=80){
+
+            document.getElementById("finalMessage")
+                .innerText=
+                "🔥 Calendar Reasoning पर आपकी पकड़ बहुत अच्छी है।";
+
+        }else if(percent>=50){
+
+            document.getElementById("finalMessage")
+                .innerText=
+                "💪 अच्छी कोशिश! Hard Calendar Questions की और practice करें।";
+
+        }else{
+
+            document.getElementById("finalMessage")
+                .innerText=
+                "📚 Leap Year, Odd Days और Date Calculation के नियम दोहराकर फिर प्रयास करें।";
+        }
+
+        return;
+    }
+
+    loadQuestion();
+}
+
+
+/* =========================================================
+   START
+========================================================= */
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
