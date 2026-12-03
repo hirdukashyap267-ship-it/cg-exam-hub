@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Age Reasoning Quiz 200 | CG Exam Hub</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial,"Noto Sans Devanagari",sans-serif;
+    background:linear-gradient(135deg,#eef4ff,#f8fbff,#eefcf7);
+    color:#172033;
+}
+
+header{
+    background:linear-gradient(135deg,#075985,#2563eb,#4f46e5);
+    color:white;
+    text-align:center;
+    padding:18px 12px;
+    box-shadow:0 4px 15px #0002;
+}
+
+header h1{
+    margin:0;
+    font-size:25px;
+}
+
+header p{
+    margin:7px 0 0;
+    font-size:14px;
+}
+
+.container{
+    max-width:850px;
+    margin:auto;
+    padding:15px;
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+}
+
+.badge{
+    background:white;
+    padding:9px 13px;
+    border-radius:12px;
+    box-shadow:0 3px 12px #0001;
+    font-weight:bold;
+}
+
+.question-card{
+    background:white;
+    border-radius:20px;
+    padding:19px;
+    box-shadow:0 5px 20px #0002;
+}
+
+.level{
+    display:inline-block;
+    background:#fff0c2;
+    color:#8a5a00;
+    padding:6px 11px;
+    border-radius:20px;
+    font-weight:bold;
+    font-size:13px;
+    margin-bottom:12px;
+}
+
+.question{
+    font-size:19px;
+    line-height:1.7;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.age-box{
+    background:linear-gradient(135deg,#eff6ff,#eef2ff);
+    border:1px solid #dbeafe;
+    border-radius:15px;
+    padding:16px;
+    margin:12px 0 18px;
+    text-align:center;
+}
+
+.people{
+    font-size:42px;
+}
+
+.age-title{
+    margin-top:6px;
+    font-size:18px;
+    font-weight:800;
+    color:#1d4ed8;
+}
+
+.options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.option{
+    border:2px solid #dbe3ef;
+    background:white;
+    padding:14px;
+    border-radius:14px;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+    text-align:left;
+}
+
+.option:hover{
+    background:#f1f7ff;
+    transform:translateY(-2px);
+}
+
+.option.correct{
+    background:#bbf7d0;
+    border-color:#16a34a;
+    color:#166534;
+}
+
+.option.wrong{
+    background:#fecaca;
+    border-color:#dc2626;
+    color:#991b1b;
+}
+
+.feedback{
+    margin-top:15px;
+    padding:13px;
+    border-radius:12px;
+    display:none;
+    font-weight:bold;
+    line-height:1.5;
+}
+
+.next{
+    width:100%;
+    margin-top:15px;
+    padding:14px;
+    border:0;
+    border-radius:14px;
+    background:linear-gradient(135deg,#2563eb,#4f46e5);
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    display:none;
+}
+
+.result{
+    display:none;
+    background:white;
+    border-radius:20px;
+    padding:30px 20px;
+    text-align:center;
+    box-shadow:0 5px 20px #0002;
+}
+
+.result h2{
+    color:#2563eb;
+}
+
+.restart{
+    border:0;
+    background:#16a34a;
+    color:white;
+    padding:13px 25px;
+    border-radius:12px;
+    font-weight:bold;
+    font-size:16px;
+}
+
+@media(max-width:600px){
+
+    header h1{
+        font-size:21px;
+    }
+
+    .question{
+        font-size:17px;
+    }
+
+    .options{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>👨‍👩‍👦 CG Exam Hub — Age Reasoning</h1>
+    <p>Hard + Very Hard • 200 महत्वपूर्ण प्रश्न</p>
+</header>
+
+<div class="container">
+
+    <div class="top">
+        <div class="badge" id="progress">प्रश्न 1 / 200</div>
+        <div class="badge" id="score">स्कोर: 0</div>
+    </div>
+
+    <div id="quizArea">
+
+        <div class="question-card">
+
+            <div class="level" id="level">🔥 HARD</div>
+
+            <div class="question" id="question"></div>
+
+            <div id="ageBox"></div>
+
+            <div class="options" id="options"></div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <button class="next" id="nextBtn" onclick="nextQuestion()">
+                अगला प्रश्न ➜
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="result" id="result">
+
+        <h2>🎉 Age Quiz पूरा हुआ!</h2>
+
+        <p id="finalScore"></p>
+
+        <p id="finalMessage"></p>
+
+        <button class="restart" onclick="location.reload()">
+            फिर से शुरू करें
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* =========================================================
+   AGE REASONING — 200 QUESTIONS
+========================================================= */
+
+let questions=[];
+
+
+/* =========================================================
+   OPTION GENERATOR
+========================================================= */
+
+function createOptions(answer){
+
+    answer=Number(answer);
+
+    let vals=[];
+
+    let candidates=[
+        answer+1,
+        answer-1,
+        answer+2,
+        answer-2,
+        answer+3,
+        answer-3,
+        answer+4,
+        answer-4,
+        answer+5,
+        answer-5,
+        answer+6,
+        answer-6,
+        answer+8,
+        answer-8,
+        answer+10,
+        answer-10
+    ];
+
+    candidates.forEach(v=>{
+
+        if(
+            v>0 &&
+            Number.isInteger(v) &&
+            v!==answer &&
+            !vals.includes(v)
+        ){
+            vals.push(v);
+        }
+
+    });
+
+    vals=vals.slice(0,3);
+
+    while(vals.length<3){
+
+        let v=answer+11+vals.length;
+
+        if(!vals.includes(v)){
+            vals.push(v);
+        }
+    }
+
+    vals.push(answer);
+
+    for(let i=vals.length-1;i>0;i--){
+
+        let j=Math.floor(Math.random()*(i+1));
+
+        [vals[i],vals[j]]=
+        [vals[j],vals[i]];
+    }
+
+    return vals;
+}
+
+
+/* =========================================================
+   AGE VISUAL
+========================================================= */
+
+function makeAgeBox(text){
+
+    return `
+    <div class="age-box">
+        <div class="people">👨‍👩‍👦</div>
+        <div class="age-title">${text}</div>
+    </div>
+    `;
+}
+
+
+/* =========================================================
+   TYPE 1
+   Ratio + Sum
+========================================================= */
+
+for(let i=0;i<25;i++){
+
+    let r1=2+(i%5);
+    let r2=3+(i%4);
+
+    let unit=2+(i%4);
+
+    let son=r1*unit;
+    let father=r2*unit;
+
+    let sum=son+father;
+
+    questions.push({
+
+        level:"🔥 HARD",
+
+        text:
+        `एक पिता और उसके पुत्र की वर्तमान आयु का अनुपात ${r2}:${r1} है। `+
+        `दोनों की वर्तमान आयु का योग ${sum} वर्ष है। `+
+        `यदि पुत्र की आयु को ${r1} बराबर भागों तथा पिता की आयु को `+
+        `${r2} बराबर भागों में बाँटा जाए, तो एक भाग की आयु समान होगी। `+
+        `पुत्र की वर्तमान आयु कितनी है?`,
+
+        answer:son,
+
+        visual:`पिता : पुत्र = ${r2} : ${r1}<br>कुल आयु = ${sum} वर्ष`
+    });
+}
+
+
+/* =========================================================
+   TYPE 2
+   Future ratio
+========================================================= */
+
+for(let i=0;i<25;i++){
+
+    let son=10+(i%10)*2;
+    let diff=18+(i%7)*2;
+
+    let father=son+diff;
+
+    let years=2+(i%6);
+
+    let futureSon=son+years;
+    let futureFather=father+years;
+
+    questions.push({
+
+        level:"🔥 VERY HARD",
+
+        text:
+        `एक पिता अपने पुत्र से ${diff} वर्ष बड़ा है। वर्तमान में पुत्र की आयु `+
+        `${son} वर्ष है। दोनों की आयु में हर वर्ष समान वृद्धि होती है। `+
+        `यदि ${years} वर्ष बाद पिता की आयु पुत्र की आयु से ${futureFather/futureSon}`+
+        ` गुना होगी, तो ${years} वर्ष बाद पुत्र की आयु कितनी होगी?`,
+
+        answer:futureSon,
+
+        visual:
+        `पिता = ${father} वर्ष<br>
+         पुत्र = ${son} वर्ष<br>
+         ${years} वर्ष बाद`
+    });
+}
+
+
+/* =========================================================
+   TYPE 3
+   Past ratio
+========================================================= */
+
+for(let i=0;i<25;i++){
+
+    let years=4+(i%8);
+
+    let pastSon=6+(i%7)*2;
+
+    let ratio=2+(i%4);
+
+    let pastFather=pastSon*ratio;
+
+    let son=pastSon+years;
+    let father=pastFather+years;
+
+    questions.push({
+
+        level:"🧠 VERY HARD",
+
+        text:
+        `${years} वर्ष पहले पिता की आयु उसके पुत्र की आयु की ${ratio} गुना थी। `+
+        `उस समय पुत्र की आयु ${pastSon} वर्ष थी। दोनों की आयु हर वर्ष `+
+        `एक-एक वर्ष बढ़ती है। तो वर्तमान में पिता की आयु कितनी है?`,
+
+        answer:father,
+
+        visual:
+        `${years} वर्ष पहले<br>
+         पुत्र = ${pastSon} वर्ष<br>
+         पिता = ${pastFather} वर्ष`
+    });
+}
+
+
+/* =========================================================
+   TYPE 4
+   Difference + Future ratio
+========================================================= */
+
+for(let i=0;i<25;i++){
+
+    let son=8+(i%8)*2;
+    let diff=20+(i%6)*2;
+
+    let father=son+diff;
+
+    let years=2+(i%7);
+
+    let fs=son+years;
+    let ff=father+years;
+
+    let ratio=ff/fs;
+
+    questions.push({
+
+        level:"💀 EXTREME",
+
+        text:
+        `एक पिता और पुत्र की वर्तमान आयु में ${diff} वर्ष का अंतर है। `+
+        `पुत्र की वर्तमान आयु ${son} वर्ष है। अब ${years} वर्ष बाद `+
+        `दोनों की आयु क्रमशः ${ff} वर्ष और ${fs} वर्ष हो जाएगी। `+
+        `उस समय पिता और पुत्र की आयु का अनुपात क्या होगा?`,
+
+        answer:Math.round(ratio*100)/100,
+
+        visual:
+        `वर्तमान अंतर = ${diff} वर्ष<br>
+         ${years} वर्ष बाद की स्थिति`
+    });
+}
+
+
+/* =========================================================
+   TYPE 5
+   Average age
+========================================================= */
+
+for(let i=0;i<25;i++){
+
+    let a=12+(i%6)*2;
+    let b=18+(i%7)*2;
+    let c=24+(i%8)*2;
+
+    let avg=(a+b+c)/3;
+
+    let years=3+(i%5);
+
+    let futureAvg=avg+years;
+
+    questions.push({
+
+        level:"🔥 HARD+",
+
+        text:
+        `तीन व्यक्तियों A, B और C की वर्तमान आयु क्रमशः ${a}, ${b} और ${c} वर्ष है। `+
+        `तीनों की आयु का औसत निकालकर उसमें ${years} वर्ष जोड़ दिए जाएँ, `+
+        `तो ${years} वर्ष बाद तीनों की आयु का औसत कितना होगा?`,
+
+        answer:futureAvg,
+
+        visual:
+        `A = ${a} वर्ष<br>
+         B = ${b} वर्ष<br>
+         C = ${c} वर्ष`
+    });
+}
+
+
+/* =========================================================
+   TYPE 6
+   Sum + future
+========================================================= */
+
+for(let i=0;i<25;i++){
+
+    let son=7+(i%9);
+    let father=son+25+(i%5)*3;
+
+    let sum=son+father;
+
+    let years=4+(i%6);
+
+    let futureSum=sum+2*years;
+
+    let ask=futureSum-(father+years);
+
+    questions.push({
+
+        level:"🧠 VERY HARD",
+
+        text:
+        `एक पिता और पुत्र की वर्तमान आयु का योग ${sum} वर्ष है। `+
+        `पिता की आयु पुत्र की आयु से ${father-son} वर्ष अधिक है। `+
+        `अब ${years} वर्ष बाद दोनों की कुल आयु कितनी होगी? `+
+        `ध्यान दें कि इस अवधि में दोनों की आयु समान रूप से बढ़ती है।`,
+
+        answer:futureSum,
+
+        visual:
+        `वर्तमान कुल आयु = ${sum} वर्ष<br>
+         आयु-अंतर = ${father-son} वर्ष<br>
+         समय = ${years} वर्ष`
+    });
+}
+
+
+/* =========================================================
+   TYPE 7
+   Past + Present + Future
+========================================================= */
+
+for(let i=0;i<25;i++){
+
+    let son=9+(i%8)*2;
+    let diff=21+(i%5)*2;
+
+    let father=son+diff;
+
+    let past=3+(i%6);
+    let future=5+(i%7);
+
+    let pastSon=son-past;
+    let pastFather=father-past;
+
+    let futureSon=son+future;
+    let futureFather=father+future;
+
+    let answer=futureFather-futureSon;
+
+    questions.push({
+
+        level:"💀 EXTREME",
+
+        text:
+        `एक पिता और पुत्र की वर्तमान आयु क्रमशः ${father} और ${son} वर्ष है। `+
+        `${past} वर्ष पहले पिता की आयु पुत्र से जितनी अधिक थी, `+
+        `वही आयु-अंतर आज भी है। अब ${future} वर्ष बाद दोनों की आयु में `+
+        `कितना अंतर रहेगा? प्रश्न को केवल वर्तमान आयु देखकर नहीं, `+
+        `भूत और भविष्य दोनों स्थितियों को ध्यान में रखकर हल करें।`,
+
+        answer:answer,
+
+        visual:
+        `${past} वर्ष पहले → ${pastFather} और ${pastSon}<br>
+         वर्तमान → ${father} और ${son}<br>
+         ${future} वर्ष बाद → ${futureFather} और ${futureSon}`
+    });
+}
+
+
+/* =========================================================
+   TYPE 8
+   Multi-step family age
+========================================================= */
+
+for(let i=0;i<25;i++){
+
+    let son=6+(i%8)*2;
+
+    let mother=son+22+(i%4)*2;
+
+    let father=mother+4+(i%5);
+
+    let years=3+(i%6);
+
+    let totalNow=son+mother+father;
+
+    let totalFuture=totalNow+3*years;
+
+    let answer=father+years;
+
+    questions.push({
+
+        level:"💀 MEGA HARD",
+
+        text:
+        `एक परिवार में पुत्र की वर्तमान आयु ${son} वर्ष है। माता की आयु पुत्र से `+
+        `${mother-son} वर्ष अधिक तथा पिता की आयु माता से ${father-mother} वर्ष अधिक है। `+
+        `यदि ${years} वर्ष बाद तीनों की कुल आयु ज्ञात की जाए और उसी समय पिता की `+
+        `आयु पूछी जाए, तो पिता की आयु कितनी होगी?`,
+
+        answer:answer,
+
+        visual:
+        `पुत्र = ${son} वर्ष<br>
+         माता = ${mother} वर्ष<br>
+         पिता = ${father} वर्ष<br>
+         ${years} वर्ष बाद`
+    });
+}
+
+
+/* =========================================================
+   EXACT 200 CHECK
+========================================================= */
+
+if(questions.length!==200){
+
+    throw new Error(
+        "Age Quiz में 200 प्रश्न नहीं हैं। वर्तमान संख्या: "
+        + questions.length
+    );
+}
+
+
+/* =========================================================
+   QUIZ ENGINE
+========================================================= */
+
+let current=0;
+let score=0;
+let answered=false;
+
+const questionEl=
+document.getElementById("question");
+
+const optionsEl=
+document.getElementById("options");
+
+const feedbackEl=
+document.getElementById("feedback");
+
+const nextBtn=
+document.getElementById("nextBtn");
+
+const progressEl=
+document.getElementById("progress");
+
+const scoreEl=
+document.getElementById("score");
+
+const levelEl=
+document.getElementById("level");
+
+const ageBox=
+document.getElementById("ageBox");
+
+
+function formatAnswer(n){
+
+    n=Number(n);
+
+    if(Number.isInteger(n)){
+        return n;
+    }
+
+    return Number(n.toFixed(2));
+}
+
+
+function loadQuestion(){
+
+    answered=false;
+
+    let q=questions[current];
+
+    progressEl.innerText=
+        `प्रश्न ${current+1} / 200`;
+
+    scoreEl.innerText=
+        `स्कोर: ${score}`;
+
+    levelEl.innerText=q.level;
+
+    questionEl.innerText=q.text;
+
+    ageBox.innerHTML=
+        makeAgeBox(q.visual);
+
+    feedbackEl.style.display="none";
+
+    feedbackEl.innerHTML="";
+
+    nextBtn.style.display="none";
+
+    optionsEl.innerHTML="";
+
+    let opts=createOptions(q.answer);
+
+    opts.forEach((value,index)=>{
+
+        let btn=document.createElement("button");
+
+        btn.className="option";
+
+        btn.innerHTML=
+            `(${String.fromCharCode(65+index)}) ${formatAnswer(value)} वर्ष`;
+
+        btn.onclick=()=>{
+            checkAnswer(btn,value,q.answer);
+        };
+
+        optionsEl.appendChild(btn);
+
+    });
+}
+
+
+function checkAnswer(button,value,correct){
+
+    if(answered)return;
+
+    answered=true;
+
+    let all=
+        document.querySelectorAll(".option");
+
+    let isCorrect=
+        Number(value)===Number(correct);
+
+    if(isCorrect){
+
+        button.classList.add("correct");
+
+        score++;
+
+        scoreEl.innerText=
+            `स्कोर: ${score}`;
+
+        feedbackEl.style.display="block";
+
+        feedbackEl.style.background="#dcfce7";
+
+        feedbackEl.style.color="#166534";
+
+        feedbackEl.innerHTML=
+            `✅ सही!<br>
+             सही उत्तर: ${formatAnswer(correct)} वर्ष`;
+
+    }else{
+
+        button.classList.add("wrong");
+
+        all.forEach(btn=>{
+
+            if(
+                btn.innerText.includes(
+                    String(formatAnswer(correct))+" वर्ष"
+                )
+            ){
+                btn.classList.add("correct");
+            }
+
+        });
+
+        feedbackEl.style.display="block";
+
+        feedbackEl.style.background="#fee2e2";
+
+        feedbackEl.style.color="#991b1b";
+
+        feedbackEl.innerHTML=
+            `❌ गलत!<br>
+             सही उत्तर: ${formatAnswer(correct)} वर्ष`;
+    }
+
+    nextBtn.style.display="block";
+}
+
+
+function nextQuestion(){
+
+    current++;
+
+    if(current>=questions.length){
+
+        document.getElementById("quizArea")
+            .style.display="none";
+
+        document.getElementById("result")
+            .style.display="block";
+
+        document.getElementById("finalScore")
+            .innerHTML=
+            `<b>आपका स्कोर: ${score} / 200</b>`;
+
+        let percent=
+            score/200*100;
+
+        if(percent>=80){
+
+            document.getElementById("finalMessage")
+                .innerText=
+                "🔥 Age Reasoning पर आपकी पकड़ बहुत अच्छी है।";
+
+        }else if(percent>=50){
+
+            document.getElementById("finalMessage")
+                .innerText=
+                "💪 अच्छी कोशिश! Hard Age Questions की और practice करें।";
+
+        }else{
+
+            document.getElementById("finalMessage")
+                .innerText=
+                "📚 Ratio, Difference और Past/Future Age के concepts दोहराकर फिर प्रयास करें।";
+        }
+
+        return;
+    }
+
+    loadQuestion();
+}
+
+
+/* =========================================================
+   START
+========================================================= */
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
