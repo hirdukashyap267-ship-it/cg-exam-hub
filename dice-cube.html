@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Dice & Cube Reasoning Quiz | CG Exam Hub</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial,"Noto Sans Devanagari",sans-serif;
+    background:linear-gradient(135deg,#eef5ff,#f8fbff,#effcf5);
+    color:#172033;
+}
+
+header{
+    background:linear-gradient(135deg,#075985,#2563eb,#4f46e5);
+    color:white;
+    text-align:center;
+    padding:18px 10px;
+    box-shadow:0 4px 16px #0002;
+}
+
+header h1{
+    margin:0;
+    font-size:25px;
+}
+
+header p{
+    margin:6px 0 0;
+    font-size:14px;
+}
+
+.wrap{
+    max-width:980px;
+    margin:auto;
+    padding:14px;
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+}
+
+.badge{
+    background:white;
+    padding:9px 13px;
+    border-radius:12px;
+    box-shadow:0 3px 12px #0001;
+    font-weight:700;
+}
+
+.card{
+    background:#fff;
+    border-radius:20px;
+    padding:17px;
+    box-shadow:0 5px 22px #0002;
+}
+
+.tag{
+    display:inline-block;
+    background:#fff1c7;
+    color:#825500;
+    padding:6px 11px;
+    border-radius:20px;
+    font-weight:700;
+    font-size:13px;
+}
+
+.q{
+    font-size:19px;
+    line-height:1.65;
+    font-weight:700;
+    margin:12px 0;
+}
+
+
+/* =========================
+   CUBE NET
+========================= */
+
+.net-box{
+    background:#f5f9ff;
+    border:1px solid #dbeafe;
+    border-radius:16px;
+    padding:10px;
+    margin:12px 0 17px;
+    overflow:auto;
+}
+
+.net-title{
+    text-align:center;
+    font-weight:700;
+    color:#1e40af;
+    margin-bottom:6px;
+}
+
+.net{
+    position:relative;
+    margin:auto;
+    width:310px;
+    height:205px;
+}
+
+.cell{
+    position:absolute;
+    width:52px;
+    height:52px;
+    background:#fff;
+    border:3px solid #1e293b;
+    border-radius:5px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:21px;
+    font-weight:800;
+
+    box-shadow:0 2px 4px #0001;
+}
+
+.cell.mark{
+    background:#e0f2fe;
+    border-color:#0369a1;
+}
+
+
+/* =========================
+   NORMAL OPTIONS
+========================= */
+
+.opt-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.opt{
+    border:2px solid #dbe3ef;
+    background:#fff;
+    border-radius:14px;
+    padding:12px;
+    cursor:pointer;
+    font-size:17px;
+    font-weight:700;
+    text-align:left;
+    transition:.18s;
+}
+
+.opt:hover{
+    background:#f4f8ff;
+    transform:translateY(-1px);
+}
+
+.opt.correct{
+    background:#bbf7d0;
+    border-color:#16a34a;
+    color:#166534;
+}
+
+.opt.wrong{
+    background:#fecaca;
+    border-color:#dc2626;
+    color:#991b1b;
+}
+
+
+/* =========================
+   DICE OPTIONS
+========================= */
+
+.dice-options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.dice-opt{
+    background:#fff;
+    border:2px solid #dbe3ef;
+    border-radius:16px;
+    padding:10px;
+    cursor:pointer;
+    text-align:center;
+    transition:.18s;
+}
+
+.dice-opt:hover{
+    transform:translateY(-2px);
+    background:#f7fbff;
+}
+
+.dice-opt.selected{
+    border-color:#2563eb;
+    background:#eff6ff;
+}
+
+.dice-opt.correct{
+    border-color:#16a34a;
+    background:#dcfce7;
+}
+
+.dice-opt.wrong{
+    border-color:#dc2626;
+    background:#fee2e2;
+}
+
+.letter{
+    font-weight:800;
+    color:#1e40af;
+    margin-bottom:5px;
+}
+
+
+/* =========================
+   VISUAL CUBE
+========================= */
+
+.cube{
+    position:relative;
+    width:126px;
+    height:112px;
+    margin:2px auto 3px;
+}
+
+.face{
+    position:absolute;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:25px;
+    font-weight:900;
+
+    color:#172033;
+    border:3px solid #172033;
+    background:#fff;
+}
+
+.topface{
+    width:72px;
+    height:48px;
+
+    left:27px;
+    top:4px;
+
+    clip-path:
+    polygon(
+        50% 0,
+        100% 50%,
+        50% 100%,
+        0 50%
+    );
+}
+
+.frontface{
+    width:72px;
+    height:61px;
+
+    left:0;
+    top:28px;
+
+    clip-path:
+    polygon(
+        0 0,
+        100% 23%,
+        100% 100%,
+        0 77%
+    );
+}
+
+.rightface{
+    width:72px;
+    height:61px;
+
+    right:0;
+    top:28px;
+
+    clip-path:
+    polygon(
+        0 23%,
+        100% 0,
+        100% 77%,
+        0 100%
+    );
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.feedback{
+    display:none;
+    margin-top:14px;
+    padding:13px;
+    border-radius:12px;
+    font-weight:700;
+    line-height:1.55;
+}
+
+.check,
+.next{
+    width:100%;
+    margin-top:14px;
+    border:0;
+    border-radius:14px;
+    padding:14px;
+    color:#fff;
+    font-size:17px;
+    font-weight:800;
+    cursor:pointer;
+
+    background:
+    linear-gradient(
+        135deg,
+        #2563eb,
+        #4f46e5
+    );
+}
+
+.check{
+    display:none;
+}
+
+.hint{
+    font-size:13px;
+    color:#64748b;
+    margin-top:7px;
+}
+
+
+/* =========================
+   RESULT
+========================= */
+
+.result{
+    display:none;
+    background:#fff;
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 5px 22px #0002;
+}
+
+.restart{
+    border:0;
+    border-radius:12px;
+    padding:13px 22px;
+    background:#16a34a;
+    color:#fff;
+    font-weight:800;
+    font-size:16px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:650px){
+
+    header h1{
+        font-size:21px;
+    }
+
+    .q{
+        font-size:17px;
+    }
+
+    .opt-grid,
+    .dice-options{
+        grid-template-columns:1fr;
+    }
+
+    .net{
+        transform:scale(.9);
+        transform-origin:top center;
+        margin-bottom:-18px;
+    }
+
+    .dice-opt{
+        padding:8px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h1>
+        🎲 CG Exam Hub — Dice & Cube
+    </h1>
+
+    <p>
+        Cube Net • Opposite Face • Possible Dice • 200 Questions
+    </p>
+
+</header>
+
+
+<div class="wrap">
+
+
+    <div class="top">
+
+        <div class="badge" id="progress">
+            प्रश्न 1 / 200
+        </div>
+
+        <div class="badge" id="score">
+            स्कोर: 0
+        </div>
+
+    </div>
+
+
+    <div id="quizArea">
+
+        <div class="card">
+
+            <div class="tag" id="tag"></div>
+
+            <div class="q" id="question"></div>
+
+            <div id="netBox"></div>
+
+            <div id="answerArea"></div>
+
+            <div
+                class="feedback"
+                id="feedback">
+            </div>
+
+
+            <button
+                class="check"
+                id="checkBtn"
+                onclick="checkMulti()">
+
+                उत्तर जाँचें ✓
+
+            </button>
+
+
+            <button
+                class="next"
+                id="nextBtn"
+                onclick="nextQuestion()">
+
+                अगला प्रश्न ➜
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="result"
+        id="result">
+
+        <h2>
+            🎉 Quiz पूरा हुआ!
+        </h2>
+
+        <p id="finalScore"></p>
+
+        <p id="finalMsg"></p>
+
+        <button
+            class="restart"
+            onclick="location.reload()">
+
+            फिर से शुरू करें
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+/* =========================================================
+   11 VALID CUBE NET PATTERNS
+========================================================= */
+
+const NETS = [
+
+    [
+        [0,1],
+        [1,1],
+        [1,2],
+        [2,0],
+        [2,1],
+        [3,1]
+    ],
+
+    [
+        [0,0],
+        [1,0],
+        [1,1],
+        [1,2],
+        [1,3],
+        [2,1]
+    ],
+
+    [
+        [0,1],
+        [1,1],
+        [1,2],
+        [2,1],
+        [3,0],
+        [3,1]
+    ],
+
+    [
+        [0,1],
+        [1,1],
+        [2,0],
+        [2,1],
+        [3,0],
+        [4,0]
+    ],
+
+    [
+        [0,0],
+        [0,1],
+        [1,1],
+        [1,2],
+        [1,3],
+        [2,3]
+    ],
+
+    [
+        [0,1],
+        [0,2],
+        [1,0],
+        [1,1],
+        [2,1],
+        [3,1]
+    ],
+
+    [
+        [0,1],
+        [1,1],
+        [2,0],
+        [2,1],
+        [2,2],
+        [3,1]
+    ],
+
+    [
+        [0,1],
+        [0,2],
+        [1,1],
+        [2,0],
+        [2,1],
+        [3,0]
+    ],
+
+    [
+        [0,0],
+        [1,0],
+        [1,1],
+        [1,2],
+        [2,2],
+        [2,3]
+    ],
+
+    [
+        [0,1],
+        [1,0],
+        [1,1],
+        [2,1],
+        [2,2],
+        [3,1]
+    ],
+
+    [
+        [0,1],
+        [1,0],
+        [1,1],
+        [1,2],
+        [1,3],
+        [2,1]
+    ]
+
+];
+
+
+/* =========================================================
+   VECTOR FUNCTIONS
+========================================================= */
+
+function neg(v){
+
+    return [
+        -v[0],
+        -v[1],
+        -v[2]
+    ];
+
+}
+
+
+function equalVector(a,b){
+
+    return (
+        a[0]===b[0] &&
+        a[1]===b[1] &&
+        a[2]===b[2]
+    );
+
+}
+
+
+function cross(a,b){
+
+    return [
+
+        a[1]*b[2] -
+        a[2]*b[1],
+
+        a[2]*b[0] -
+        a[0]*b[2],
+
+        a[0]*b[1] -
+        a[1]*b[0]
+
+    ];
+
+}
+
+
+/* =========================================================
+   FOLD NET
+========================================================= */
+
+function foldNet(cells){
+
+    let map = new Map(
+        cells.map(
+            p => [p.join(","),p]
+        )
+    );
+
+
+    let orientation = new Map();
+
+
+    let start = cells[0];
+
+
+    orientation.set(
+        start.join(","),
+        {
+            n:[0,0,1],
+            u:[0,1,0],
+            r:[1,0,0]
+        }
+    );
+
+
+    let queue=[start];
+
+
+    while(queue.length){
+
+        let p=queue.shift();
+
+        let o=
+            orientation.get(
+                p.join(",")
+            );
+
+
+        const directions=[
+
+            [1,0,"R"],
+            [-1,0,"L"],
+            [0,1,"U"],
+            [0,-1,"D"]
+
+        ];
+
+
+        for(
+            const [dx,dy,dir]
+            of directions
+        ){
+
+            let q=[
+                p[0]+dx,
+                p[1]+dy
+            ];
+
+
+            let key=q.join(",");
+
+
+            if(!map.has(key))
+                continue;
+
+
+            let no;
+
+
+            if(dir==="R"){
+
+                no={
+                    n:o.r,
+                    u:o.u,
+                    r:neg(o.n)
+                };
+
+            }
+
+
+            if(dir==="L"){
+
+                no={
+                    n:neg(o.r),
+                    u:o.u,
+                    r:o.n
+                };
+
+            }
+
+
+            if(dir==="U"){
+
+                no={
+                    n:o.u,
+                    u:neg(o.n),
+                    r:o.r
+                };
+
+            }
+
+
+            if(dir==="D"){
+
+                no={
+                    n:neg(o.u),
+                    u:o.n,
+                    r:o.r
+                };
+
+            }
+
+
+            if(
+                !orientation.has(key)
+            ){
+
+                orientation.set(
+                    key,
+                    no
+                );
+
+                queue.push(q);
+
+            }
+
+        }
+
+    }
+
+
+    return cells.map(
+        (p,i)=>({
+
+            p:p,
+
+            o:
+                orientation.get(
+                    p.join(",")
+                )
+
+        })
+    );
+
+}
+
+
+/* =========================================================
+   FACE INFORMATION
+========================================================= */
+
+function getFaces(cells,labels){
+
+    return foldNet(cells).map(
+        (x,i)=>({
+
+            label:labels[i],
+
+            n:x.o.n,
+
+            u:x.o.u,
+
+            r:x.o.r,
+
+            p:x.p
+
+        })
+    );
+
+}
+
+
+/* =========================================================
+   OPPOSITE FACE
+========================================================= */
+
+function oppositeOf(faces,label){
+
+    let f=
+        faces.find(
+            x=>x.label===label
+        );
+
+
+    let opposite=
+        faces.find(
+            x=>equalVector(
+                x.n,
+                neg(f.n)
+            )
+        );
+
+
+    return opposite.label;
+
+}
+
+
+/* =========================================================
+   POSSIBLE DICE
+========================================================= */
+
+function validTriples(faces){
+
+    let result=[];
+
+
+    for(let top of faces){
+
+        for(let front of faces){
+
+            for(let right of faces){
+
+                if(
+                    new Set([
+                        top.label,
+                        front.label,
+                        right.label
+                    ]).size<3
+                ){
+
+                    continue;
+
+                }
+
+
+                if(
+                    equalVector(
+                        cross(
+                            top.n,
+                            front.n
+                        ),
+                        right.n
+                    )
+                ){
+
+                    result.push([
+
+                        top.label,
+                        front.label,
+                        right.label
+
+                    ]);
+
+                }
+
+            }
+
+        }
+
+    }
+
+
+    return result;
+
+}
+
+
+/* =========================================================
+   RANDOM SYSTEM
+========================================================= */
+
+function rngSeed(n){
+
+    let x=
+        (n*1664525+
+        1013904223)>>>0;
+
+
+    return function(){
+
+        x=
+            (x*1664525+
+            1013904223)>>>0;
+
+        return x/4294967296;
+
+    };
+
+}
+
+
+function shuffle(arr,rand){
+
+    arr=[...arr];
+
+
+    for(
+        let i=arr.length-1;
+        i>0;
+        i--
+    ){
+
+        let j=
+            Math.floor(
+                rand()*(i+1)
+            );
+
+
+        [
+            arr[i],
+            arr[j]
+        ]=[
+            arr[j],
+            arr[i]
+        ];
+
+    }
+
+
+    return arr;
+
+}
+
+
+/* =========================================================
+   LABELS
+========================================================= */
+
+function labelsFor(seed){
+
+    return shuffle(
+        [1,2,3,4,5,6],
+        rngSeed(seed)
+    );
+
+}
+
+
+/* =========================================================
+   RENDER NET
+========================================================= */
+
+function renderNet(
+    cells,
+    labels,
+    marked
+){
+
+    let minx=
+        Math.min(
+            ...cells.map(
+                p=>p[0]
+            )
+        );
+
+
+    let maxx=
+        Math.max(
+            ...cells.map(
+                p=>p[0]
+            )
+        );
+
+
+    let miny=
+        Math.min(
+            ...cells.map(
+                p=>p[1]
+            )
+        );
+
+
+    let maxy=
+        Math.max(
+            ...cells.map(
+                p=>p[1]
+            )
+        );
+
+
+    let w=
+        (maxx-minx+1)*52+20;
+
+
+    let h=
+        (maxy-miny+1)*52+20;
+
+
+    let html=`
+
+        <div class="net-title">
+            घन का Net
+        </div>
+
+        <div
+            class="net"
+            style="
+                width:${Math.max(190,w)}px;
+                height:${Math.max(135,h)}px
+            "
+        >
+    `;
+
+
+    cells.forEach(
+        (p,i)=>{
+
+            let left=
+                10+
+                (p[0]-minx)*52;
+
+
+            let top=
+                10+
+                (maxy-p[1])*52;
+
+
+            html+=`
+
+                <div
+                    class="cell
+                    ${labels[i]===marked?'mark':''}"
+                    style="
+                        left:${left}px;
+                        top:${top}px
+                    "
+                >
+                    ${labels[i]}
+                </div>
+
+            `;
+
+        }
+    );
+
+
+    html+=`</div>`;
+
+
+    return html;
+
+}
+
+
+/* =========================================================
+   VISUAL CUBE
+========================================================= */
+
+function cubeHTML(triple){
+
+    return `
+
+        <div class="cube">
+
+            <div class="face topface">
+                ${triple[0]}
+            </div>
+
+            <div class="face frontface">
+                ${triple[1]}
+            </div>
+
+            <div class="face rightface">
+                ${triple[2]}
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   CHECK POSSIBLE TRIPLE
+========================================================= */
+
+function possibleFromTriple(
+    triple,
+    valid
+){
+
+    return valid.some(
+        x=>
+            x[0]===triple[0] &&
+            x[1]===triple[1] &&
+            x[2]===triple[2]
+    );
+
+}
+
+
+/* =========================================================
+   INVALID DICE
+========================================================= */
+
+function randomInvalid(
+    valid,
+    rand
+){
+
+    let tries=0;
+
+
+    while(tries++<500){
+
+        let t=
+            shuffle(
+                [1,2,3,4,5,6],
+                rand
+            ).slice(0,3);
+
+
+        if(
+            !possibleFromTriple(
+                t,
+                valid
+            )
+        ){
+
+            return t;
+
+        }
+
+    }
+
+
+    return [1,2,3];
+
+}
+
+
+/* =========================================================
+   CREATE 200 QUESTIONS
+========================================================= */
+
+function buildQuestions(){
+
+    let qs=[];
+
+
+    for(
+        let q=0;
+        q<200;
+        q++
+    ){
+
+        let cells=
+            NETS[
+                q%NETS.length
+            ];
+
+
+        let labels=
+            labelsFor(
+                700+
+                q*37
+            );
+
+
+        let faces=
+            getFaces(
+                cells,
+                labels
+            );
+
+
+        let rand=
+            rngSeed(
+                9000+
+                q*97
+            );
+
+
+        /* =====================================
+           FIRST 100
+           OPPOSITE FACE
+        ===================================== */
+
+        if(q<100){
+
+            let target=
+                labels[
+                    q%6
+                ];
+
+
+            let answer=
+                oppositeOf(
+                    faces,
+                    target
+                );
+
+
+            let others=
+                labels.filter(
+                    x=>x!==answer
+                );
+
+
+            let opts=
+                shuffle(
+                    [
+                        answer,
+                        ...shuffle(
+                            others,
+                            rand
+                        ).slice(0,3)
+                    ],
+                    rand
+                );
+
+
+            qs.push({
+
+                type:"opposite",
+
+                tag:
+                    "🎯 Cube Net — विपरीत फलक",
+
+                text:
+                    `दिए गए घन के Net को ध्यान से देखिए। घन बनने के बाद संख्या ${target} के ठीक विपरीत फलक पर कौन-सी संख्या होगी?`,
+
+                cells:cells,
+
+                labels:labels,
+
+                target:target,
+
+                opts:opts,
+
+                answer:answer
+
+            });
+
+        }
+
+
+        /* =====================================
+           NEXT 100
+           POSSIBLE DICE
+        ===================================== */
+
+        else{
+
+            let valid=
+                validTriples(
+                    faces
+                );
+
+
+            let correctCount=
+                1+
+                (q%3);
+
+
+            let correct=[];
+
+
+            let pool=
+                shuffle(
+                    valid,
+                    rand
+                );
+
+
+            for(
+                let tr of pool
+            ){
+
+                if(
+                    !correct.some(
+                        x=>
+                            x.join(",")===
+                            tr.join(",")
+                    )
+                ){
+
+                    correct.push(tr);
+
+                }
+
+
+                if(
+                    correct.length===
+                    correctCount
+                ){
+
+                    break;
+
+                }
+
+            }
+
+
+            let opts=[
+                ...correct
+            ];
+
+
+            while(
+                opts.length<4
+            ){
+
+                opts.push(
+                    randomInvalid(
+                        valid,
+                        rand
+                    )
+                );
+
+            }
+
+
+            opts=
+                shuffle(
+                    opts,
+                    rand
+                );
+
+
+            let answers=
+                opts
+                .map(
+                    (tr,i)=>
+                        possibleFromTriple(
+                            tr,
+                            valid
+                        )
+                        ?i
+                        :null
+                )
+                .filter(
+                    x=>x!==null
+                );
+
+
+            qs.push({
+
+                type:"possible",
+
+                tag:
+                    "🎯 Cube Net — Possible Dice",
+
+                text:
+                    "नीचे दिए गए Net को मोड़कर घन बनाया जाए तो इनमें से कौन-कौन से पासे बनाए जा सकते हैं? एक से अधिक सही हो सकते हैं।",
+
+                cells:cells,
+
+                labels:labels,
+
+                opts:opts,
+
+                answers:answers
+
+            });
+
+        }
+
+    }
+
+
+    return qs;
+
+}
+
+
+/* =========================================================
+   EXACT 200 CHECK
+========================================================= */
+
+const questions=
+    buildQuestions();
+
+
+if(
+    questions.length!==200
+){
+
+    throw new Error(
+        "Questions count is "+
+        questions.length
+    );
+
+}
+
+
+/* =========================================================
+   QUIZ VARIABLES
+========================================================= */
+
+let current=0;
+
+let score=0;
+
+let answered=false;
+
+let selected=
+    new Set();
+
+
+const $=
+    id=>
+        document.getElementById(id);
+
+
+/* =========================================================
+   LOAD QUESTION
+========================================================= */
+
+function load(){
+
+    answered=false;
+
+    selected.clear();
+
+
+    let q=
+        questions[current];
+
+
+    $("progress").textContent=
+        `प्रश्न ${current+1} / 200`;
+
+
+    $("score").textContent=
+        `स्कोर: ${score}`;
+
+
+    $("tag").textContent=
+        q.tag;
+
+
+    $("question").textContent=
+        q.text;
+
+
+    $("netBox").innerHTML=
+        renderNet(
+            q.cells,
+            q.labels,
+            q.type==="opposite"
+            ?q.target
+            :null
+        );
+
+
+    $("feedback").style.display=
+        "none";
+
+
+    $("nextBtn").style.display=
+        "none";
+
+
+    $("checkBtn").style.display=
+        "none";
+
+
+    if(
+        q.type==="opposite"
+    ){
+
+        renderOpp(q);
+
+    }else{
+
+        renderPossible(q);
+
+    }
+
+}
+
+
+/* =========================================================
+   OPPOSITE OPTIONS
+========================================================= */
+
+function renderOpp(q){
+
+    let area=
+        $("answerArea");
+
+
+    area.innerHTML=
+        `
+        <div
+            class="opt-grid"
+            id="optGrid">
+        </div>
+        `;
+
+
+    let grid=
+        $("optGrid");
+
+
+    q.opts.forEach(
+        (v,i)=>{
+
+            let button=
+                document.createElement(
+                    "button"
+                );
+
+
+            button.className=
+                "opt";
+
+
+            button.innerHTML=
+                `(${String.fromCharCode(65+i)})
+                 ${v}`;
+
+
+            button.onclick=
+                ()=>{
+                    checkOpp(
+                        button,
+                        v,
+                        q.answer
+                    );
+                };
+
+
+            grid.appendChild(
+                button
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   CHECK OPPOSITE
+========================================================= */
+
+function checkOpp(
+    button,
+    value,
+    correct
+){
+
+    if(answered)
+        return;
+
+
+    answered=true;
+
+
+    document
+    .querySelectorAll(".opt")
+    .forEach(
+        b=>b.disabled=true
+    );
+
+
+    if(
+        value===correct
+    ){
+
+        button.classList.add(
+            "correct"
+        );
+
+
+        score++;
+
+
+        showFeedback(
+            "✅ सही! सही उत्तर: "+
+            correct,
+            true
+        );
+
+    }else{
+
+        button.classList.add(
+            "wrong"
+        );
+
+
+        document
+        .querySelectorAll(".opt")
+        .forEach(
+            b=>{
+
+                if(
+                    b.textContent
+                    .includes(
+                        String(correct)
+                    )
+                ){
+
+                    b.classList.add(
+                        "correct"
+                    );
+
+                }
+
+            }
+        );
+
+
+        showFeedback(
+            "❌ गलत! सही उत्तर: "+
+            correct,
+            false
+        );
+
+    }
+
+
+    $("score").textContent=
+        `स्कोर: ${score}`;
+
+
+    $("nextBtn").style.display=
+        "block";
+
+}
+
+
+/* =========================================================
+   POSSIBLE DICE
+========================================================= */
+
+function renderPossible(q){
+
+    let area=
+        $("answerArea");
+
+
+    area.innerHTML=
+        `
+
+        <div
+            class="dice-options"
+            id="diceOptions">
+        </div>
+
+        <div class="hint">
+
+            एक से अधिक सही हो सकते हैं।
+            सही पासों पर टैप करें,
+            फिर “उत्तर जाँचें” दबाएँ।
+
+        </div>
+
+        `;
+
+
+    $("checkBtn").style.display=
+        "block";
+
+
+    let box=
+        $("diceOptions");
+
+
+    q.opts.forEach(
+        (tr,i)=>{
+
+            let d=
+                document.createElement(
+                    "div"
+                );
+
+
+            d.className=
+                "dice-opt";
+
+
+            d.dataset.i=i;
+
+
+            d.innerHTML=
+                `
+
+                <div class="letter">
+
+                    ${String.fromCharCode(65+i)}
+
+                </div>
+
+                ${cubeHTML(tr)}
+
+                <div>
+
+                    ऊपर ${tr[0]}
+                    • सामने ${tr[1]}
+                    • दायाँ ${tr[2]}
+
+                </div>
+
+                `;
+
+
+            d.onclick=
+                ()=>{
+
+                    if(answered)
+                        return;
+
+
+                    if(
+                        selected.has(i)
+                    ){
+
+                        selected.delete(i);
+
+                        d.classList.remove(
+                            "selected"
+                        );
+
+                    }else{
+
+                        selected.add(i);
+
+                        d.classList.add(
+                            "selected"
+                        );
+
+                    }
+
+                };
+
+
+            box.appendChild(d);
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   CHECK MULTIPLE DICE
+========================================================= */
+
+function checkMulti(){
+
+    if(answered)
+        return;
+
+
+    let q=
+        questions[current];
+
+
+    if(
+        q.type!=="possible"
+    )
+        return;
+
+
+    answered=true;
+
+
+    let correct=
+        new Set(
+            q.answers
+        );
+
+
+    let picked=
+        [...selected];
+
+
+    let exact=
+        picked.length===
+        correct.size
+        &&
+        picked.every(
+            i=>correct.has(i)
+        );
+
+
+    document
+    .querySelectorAll(".dice-opt")
+    .forEach(
+        (d,i)=>{
+
+            if(
+                correct.has(i)
+            ){
+
+                d.classList.add(
+                    "correct"
+                );
+
+            }
+
+
+            if(
+                selected.has(i)
+                &&
+                !correct.has(i)
+            ){
+
+                d.classList.add(
+                    "wrong"
+                );
+
+            }
+
+        }
+    );
+
+
+    if(exact){
+
+        score++;
+
+
+        showFeedback(
+            "✅ सही! आपने सभी सही पासे चुने।",
+            true
+        );
+
+    }else{
+
+        let letters=
+            [...correct]
+            .map(
+                i=>
+                    String.fromCharCode(
+                        65+i
+                    )
+            )
+            .join(", ");
+
+
+        showFeedback(
+            "❌ गलत! सही पासे: "+
+            letters,
+            false
+        );
+
+    }
+
+
+    $("score").textContent=
+        `स्कोर: ${score}`;
+
+
+    $("checkBtn").style.display=
+        "none";
+
+
+    $("nextBtn").style.display=
+        "block";
+
+}
+
+
+/* =========================================================
+   FEEDBACK
+========================================================= */
+
+function showFeedback(
+    message,
+    correct
+){
+
+    let box=
+        $("feedback");
+
+
+    box.style.display=
+        "block";
+
+
+    box.style.background=
+        correct
+        ?"#dcfce7"
+        :"#fee2e2";
+
+
+    box.style.color=
+        correct
+        ?"#166534"
+        :"#991b1b";
+
+
+    box.textContent=
+        message;
+
+}
+
+
+/* =========================================================
+   NEXT QUESTION
+========================================================= */
+
+function nextQuestion(){
+
+    current++;
+
+
+    if(
+        current>=200
+    ){
+
+        $("quizArea")
+        .style.display=
+            "none";
+
+
+        $("result")
+        .style.display=
+            "block";
+
+
+        $("finalScore")
+        .innerHTML=
+            `आपका स्कोर:
+            <b>${score} / 200</b>`;
+
+
+        let percent=
+            score/200*100;
+
+
+        if(
+            percent>=80
+        ){
+
+            $("finalMsg")
+            .textContent=
+                "🎯 बहुत बढ़िया! Cube/Dice practice जारी रखें।";
+
+        }
+        else if(
+            percent>=50
+        ){
+
+            $("finalMsg")
+            .textContent=
+                "💪 अच्छी कोशिश! थोड़ी और practice करें।";
+
+        }
+        else{
+
+            $("finalMsg")
+            .textContent=
+                "📚 Cube Net को धीरे-धीरे fold करके समझने की practice करें।";
+
+        }
+
+
+        return;
+
+    }
+
+
+    load();
+
+}
+
+
+/* =========================================================
+   START
+========================================================= */
+
+load();
+
+</script>
+
+</body>
+</html>
